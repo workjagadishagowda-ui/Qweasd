@@ -21,6 +21,14 @@
 .post-body ul{padding-left:0;list-style:none}.post-body li{position:relative;padding-left:34px;margin:14px 0}
 .post-body li:before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e4f6f1;color:#00665d;font:bold .8rem/22px Arial;text-align:center}
 .post-body>a{display:inline-block;margin-top:14px;font-weight:bold}
+.post-body .sources a{display:block;margin-top:10px;font-weight:bold}
+.post-body .money{overflow-x:auto;margin:24px 0;border:1px solid #d9e8e7;border-radius:12px}
+.post-body .money table{font-size:.98rem;font-variant-numeric:tabular-nums}
+.post-body .money th{position:static;text-align:right}
+.post-body .money td:first-child,.post-body .money th:first-child{text-align:left;white-space:normal}
+.post-body .money tr.total td{font-weight:bold;background:#f2f8f7;border-top:2px solid #073446}
+.post-body .money tr.sub td:first-child{padding-left:24px}
+.post-body .money td.lead{text-align:left;font:bold .78rem Arial;letter-spacing:.1em;text-transform:uppercase;color:#007261;padding-top:16px}
 .disclaimer{font-size:.9rem;color:#4b6b69;border-top:1px solid #e6efee;margin-top:30px;padding-top:18px}
 .side{position:sticky;top:20px;display:grid;gap:18px}
 .side .box{background:white;border:1px solid #d9e8e7;border-radius:18px;padding:22px}
@@ -53,7 +61,7 @@
 <aside class="side"><div class="box"><h4>Share this article</h4><button id="copyLink" type="button">Copy link</button></div>
 <div class="box cta"><h4>Need help with your books?</h4><p>Finviora helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
 <div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/resources#tools">Rental &amp; mortgage calculators</a><br><a href="/resources#excel">Excel templates</a><br><a href="/resources#guides">Accounting guides</a></p></div></aside></main>
-<section class="related"><h2>Keep reading</h2><div class="rel"><a href="/blog/equipment-cost" style="border-top-color:#e09a2b"><small>Construction · Federal records</small><strong>What belongs in an equipment register?</strong></a><a href="/blog/tenant-deposits" style="border-top-color:#04ae93"><small>Real estate · Federal tax</small><strong>Is a tenant’s deposit rental income?</strong></a><a href="/blog/processor-payouts" style="border-top-color:#3a7bd5"><small>E-commerce · Federal reporting</small><strong>Why your 1099-K exceeds your bank deposits</strong></a></div><p style="margin-top:24px"><a href="/resources#blog">← All articles</a></p></section>
+<section class="related"><h2>Keep reading</h2><div class="rel"><a href="/blog/equipment-cost" style="border-top-color:#e09a2b"><small>Construction · Federal records</small><strong>What belongs in an equipment register?</strong></a><a href="/blog/ffp-software-revenue" style="border-top-color:#4f6bed"><small>Software consulting · Revenue recognition</small><strong>Fixed-price software project: when is the revenue earned?</strong></a><a href="/blog/time-and-materials-billing" style="border-top-color:#4f6bed"><small>Software consulting · T&M billing</small><strong>Time-and-materials billing: from timesheets to the invoice</strong></a></div><p style="margin-top:24px"><a href="/resources#blog">← All articles</a></p></section>
 <footer><p>© Finviora. <a href="/">Home</a><a href="/resources">Resources</a><a href="/resources#privacy">Privacy</a></p></footer>
 <script>document.getElementById('copyLink').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied ✓'}catch{e.target.textContent=location.href}}</script>
 </body></html>

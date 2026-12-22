@@ -18,3 +18,15 @@ There is no build step: Cloudflare Pages serves these files as they are.
 1. Copy an existing file in `blog/`, rename it (e.g. `blog/new-topic.html`) and edit its title, description, canonical URL and article text.
 2. Add a matching card to the `.posts` list in `resources.html`. The card's `href`, `data-sector` and `data-search` attributes drive the search, filters and pagination.
 3. Add the new URL to `sitemap.xml`.
+
+## Rebuilding the blog
+
+Article text lives in `blog-src/posts_extra.py` (newest articles) and `blog-src/posts_original.py`.
+After editing them, run:
+
+```
+python3 blog-src/build.py
+```
+
+It rewrites the blog section of `resources.html` (between the `blog:start` and `blog:end` markers),
+every page in `blog/`, and `sitemap.xml`. Commit and push the results.

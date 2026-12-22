@@ -1,0 +1,74 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time-and-materials billing: from timesheets to the invoice | Finviora accounting blog</title>
+<meta name="description" content="Turn approved hours into a T&amp;M invoice and see how much of each hourly rate is cost and how much is profit.">
+<link rel="canonical" href="https://finviora.pages.dev/blog/time-and-materials-billing"><link rel="icon" href="/Finviora-Mark.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Time-and-materials billing: from timesheets to the invoice"><meta property="og:description" content="Turn approved hours into a T&amp;M invoice and see how much of each hourly rate is cost and how much is profit."><meta property="og:url" content="https://finviora.pages.dev/blog/time-and-materials-billing">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Time-and-materials billing: from timesheets to the invoice", "description": "Turn approved hours into a T&M invoice and see how much of each hourly rate is cost and how much is profit.", "dateModified": "2026-12-22", "mainEntityOfPage": "https://finviora.pages.dev/blog/time-and-materials-billing", "articleSection": "Software consulting", "publisher": {"@type": "Organization", "name": "Finviora", "logo": {"@type": "ImageObject", "url": "https://finviora.pages.dev/Finviora-Mark.png"}}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f8f7;color:#073446;font:17px/1.6 Arial,sans-serif}header,section,footer,.wrap{padding-inline:max(5%,(100% - 1140px)/2)}header,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header{background:white;min-height:76px;padding-block:12px}a{color:#00665d;text-underline-offset:4px}.brand{display:flex;align-items:center;font:bold 29px Arial;letter-spacing:-1.6px;text-decoration:none;color:#072f3b}img{width:45px;margin-right:6px}nav{justify-content:flex-start}nav a{font-size:1rem;font-weight:bold;text-decoration:none}nav a:hover{text-decoration:underline}.hero,footer{background:linear-gradient(112deg,#052438,#07575a);color:white}.hero{padding-block:50px}.hero p{color:#ddf4ef;max-width:58ch}.hero nav a,footer a{color:#8cf6db}h1,h2,h3{font:normal clamp(2.6rem,6vw,5rem)/1.05 Georgia;letter-spacing:-.045em;margin:12px 0 22px}i{color:#6af1cf}h2{font-size:clamp(2.1rem,4vw,3.4rem)}h3{font-size:1.8rem}small{font:bold .82rem Arial;letter-spacing:.12em;text-transform:uppercase;color:#007261}.hero small{color:#ffce77}section,footer{padding-block:42px}.tools,.files,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article,.file,details{background:white;border:1px solid #d9e8e7;border-radius:18px;padding:clamp(18px,2.4vw,30px);min-width:0}article{border-top:5px solid #04ae93}article+article{border-color:#ffc054 #d9e8e7 #d9e8e7}.fields{gap:14px}label{display:block;font:bold .94rem/1.45 Arial}input{display:block;width:100%;font:1rem Arial;color:#073646;background:#f6f9fb;padding:12px 8px;border:1px solid #9bb9bb;border-radius:8px;margin-top:4px}input:invalid{border-color:#bb462c}.result{background:#063949;color:white;border-radius:12px;padding:18px;margin:20px 0;font-variant-numeric:tabular-nums}.result strong{display:block;font-size:clamp(1.5rem,3.3vw,2.3rem);line-height:1.3;color:#80efd3;overflow-wrap:anywhere}.result div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:.94rem;margin-top:8px}.note,footer p{font-size:.94rem}button,.download{background:#076656;color:white;display:inline-block;font:bold 1rem Arial;padding:14px 18px;border:0;border-radius:10px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}button:hover,.download:hover{background:#063949}.alt{background:#dcf6ed}.file p{max-width:46ch}.file a{margin-top:8px}details{margin:12px 0}summary{cursor:pointer;font:600 1.16rem/1.5 Arial}summary::marker{color:#007461}details p,details li{max-width:75ch}li{margin:12px 0}h4{margin-bottom:8px}details p{margin-top:8px}.schedule{overflow:auto;max-height:340px}table{border-collapse:collapse;width:100%;text-align:right;font-size:.95rem}td,th{padding:9px;border-bottom:1px solid #c9dcda;white-space:nowrap}th{background:#e4f6f1;position:sticky;top:0}#scheduleBox{padding:14px}#scheduleBox summary{font-size:1rem}footer a{margin-right:16px}footer{font-size:1rem}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dd8b27;outline-offset:4px}@media(max-width:800px){.tools,.files{grid-template-columns:1fr}header nav{gap:12px}header nav a{font-size:.9rem}.hero{padding-block:36px}.fields label{display:flex;flex-direction:column;justify-content:space-between}section{padding-block:28px}.brand{font-size:24px}header{gap:8px}.hero nav{gap:12px}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.crumbs{font-size:.92rem;color:#bfe6de;margin-bottom:18px}.crumbs a{color:#8cf6db}
+.post-hero{padding-block:54px 46px}.post-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:20ch}
+.post-hero .deck{font-size:1.2rem;color:#ddf4ef;max-width:56ch;margin:0}
+.post-hero .tag{display:inline-block;font:bold .78rem Arial;letter-spacing:.1em;text-transform:uppercase;background:#ffce77;color:#3d2a00;padding:6px 12px;border-radius:999px}
+.post-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:.92rem;color:#bfe6de}
+.post-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;padding-block:44px;align-items:start}
+.post-body{background:white;border:1px solid #d9e8e7;border-radius:20px;padding:clamp(22px,4vw,48px);font-size:1.08rem;line-height:1.75}
+.post-body>p:first-child{font-size:1.2rem;color:#123934}
+.post-body h3{font:normal 1.7rem/1.2 Georgia;letter-spacing:-.02em;margin:34px 0 12px}
+.post-body .case{background:#fff6dd;border-left:5px solid #ffc054;padding:18px 22px;border-radius:12px;margin:26px 0}
+.post-body .case b{font:bold .8rem Arial;letter-spacing:.12em;text-transform:uppercase;color:#7a4a00}
+.post-body .case p{margin:8px 0 0}
+.post-body ul{padding-left:0;list-style:none}.post-body li{position:relative;padding-left:34px;margin:14px 0}
+.post-body li:before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e4f6f1;color:#00665d;font:bold .8rem/22px Arial;text-align:center}
+.post-body>a{display:inline-block;margin-top:14px;font-weight:bold}
+.post-body .sources a{display:block;margin-top:10px;font-weight:bold}
+.post-body .money{overflow-x:auto;margin:24px 0;border:1px solid #d9e8e7;border-radius:12px}
+.post-body .money table{font-size:.98rem;font-variant-numeric:tabular-nums}
+.post-body .money th{position:static;text-align:right}
+.post-body .money td:first-child,.post-body .money th:first-child{text-align:left;white-space:normal}
+.post-body .money tr.total td{font-weight:bold;background:#f2f8f7;border-top:2px solid #073446}
+.post-body .money tr.sub td:first-child{padding-left:24px}
+.post-body .money td.lead{text-align:left;font:bold .78rem Arial;letter-spacing:.1em;text-transform:uppercase;color:#007261;padding-top:16px}
+.disclaimer{font-size:.9rem;color:#4b6b69;border-top:1px solid #e6efee;margin-top:30px;padding-top:18px}
+.side{position:sticky;top:20px;display:grid;gap:18px}
+.side .box{background:white;border:1px solid #d9e8e7;border-radius:18px;padding:22px}
+.side h4{margin:0 0 10px;font:bold .8rem Arial;letter-spacing:.12em;text-transform:uppercase;color:#007261}
+.side .cta{background:linear-gradient(120deg,#052438,#07575a);color:white;border:0}.side .cta p{color:#ddf4ef;font-size:.98rem}
+.side .cta h4{color:#ffce77}.side .cta a{color:white}
+#copyLink{width:100%;background:#e4f6f1;color:#073446}#copyLink:hover{background:#c9eee2}
+.related{padding-block:10px 50px}.related h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rel a{display:block;background:white;border:1px solid #d9e8e7;border-top:5px solid #04ae93;border-radius:16px;padding:20px;text-decoration:none;color:#073446;transition:transform .18s,box-shadow .18s}
+.rel a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(5,36,56,.1)}
+.rel small{font-size:.72rem}.rel strong{display:block;font:normal 1.3rem/1.25 Georgia;margin-top:8px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap}
+.prevnext a{font-weight:bold;max-width:48%}
+@media(max-width:900px){.post-wrap{grid-template-columns:1fr}.side{position:static}.rel{grid-template-columns:1fr}.prevnext a{max-width:100%}}
+</style></head><body>
+<header><a class="brand" href="/"><img src="/Finviora-Mark.png" alt="">Finviora</a><nav><a href="/#services">Services</a><a href="/#property">Real estate</a><a href="/#consultation">Get in touch</a></nav></header>
+<div class="hero wrap post-hero"><div class="crumbs"><a href="/">Home</a> / <a href="/resources#blog">Accounting blog</a> / Software consulting</div>
+<span class="tag">Software consulting · T&M billing</span><h1>Time-and-materials billing: from timesheets to the invoice</h1><p class="deck">Turn approved hours into a T&M invoice and see how much of each hourly rate is cost and how much is profit.</p>
+<div class="post-meta"><span>By Finviora</span><span>Reviewed <time datetime="2026-12-22">December 22, 2026</time></span><span>2 min read</span></div></div>
+<main class="wrap post-wrap"><article class="post-body">
+<p>A firm provides a senior developer and a developer to a federal agency under a time-and-materials (T&amp;M) task order. In March they work 320 and 480 approved hours. The firm also buys $3,000 of software licenses that the task order lists as materials. Before the invoice goes out, the bookkeeper has to tie three things together: timesheets, contract rates and the ceiling.</p>
+<h3>Contract and accounting guidance</h3><p>Under FAR 16.601, T&amp;M labor is billed at fixed hourly rates that already include wages, overhead, general and administrative (G&amp;A) expense and profit. Materials are generally billed at cost, with no profit. Every T&amp;M contract also has a ceiling price, and the contractor works past it at its own risk. Under ASC 606, firms usually recognize T&amp;M revenue as they invoice, because the hourly invoice matches the value of the work done. This is the “right to invoice” practical expedient.</p>
+<div class="money"><table><thead><tr><th>March invoice</th><th>Hours</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Senior developer</td><td>320</td><td>$165</td><td>$52,800</td></tr>
+<tr><td>Developer</td><td>480</td><td>$120</td><td>$57,600</td></tr>
+<tr><td>Materials at cost (licenses)</td><td></td><td></td><td>$3,000</td></tr>
+<tr class="total"><td>Total invoice</td><td></td><td></td><td>$113,400</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · where the margin comes from</b><p>The senior developer is paid $70 an hour and the developer $50, so March direct labor costs $22,400 + $24,000 = $46,400. With the $3,000 of materials, direct costs are $49,400 and the contribution before indirect costs is $64,000. The senior developer’s rate is 2.36 times wages ($165 ÷ $70). That multiplier, often called the wrap rate, has to cover fringe benefits, overhead, G&amp;A and profit. With fringe at 30%, overhead at 40% and G&amp;A at 15%, the fully burdened cost is $70 × 1.30 × 1.40 × 1.15 = $146.51 an hour. That leaves $18.49, about 11% of the rate, as profit.</p></div>
+<h3>Month-end cut-off</h3><p>Hours worked in March belong to March, even if the invoice goes out on April 5. Record the $113,400 as March revenue with an unbilled receivable, then move it to accounts receivable when the invoice is issued. Without that entry, March looks like a loss month and April looks unusually profitable.</p>
+<h3>Bookkeeping checklist</h3><ul><li>Reconcile approved timesheet hours to the invoice by employee and labor category.</li><li>Check that each person meets the qualifications for the labor category you bill them under.</li><li>Track the amount billed to date against the ceiling every month, and warn the contracting officer well before you reach it.</li><li>Keep supplier invoices for materials billed at cost, and do not add a markup.</li></ul>
+<p class="sources"><a href="https://www.acquisition.gov/far/16.601">FAR 16.601 · Time-and-materials contracts ↗</a></p>
+<p class="disclaimer">Examples are illustrative. Check current federal, state and local requirements with a qualified adviser before applying them to your business.</p>
+<div class="prevnext"><a href="/blog/ffp-software-revenue">← Fixed-price software project: when is the revenue earned?</a><a href="/blog/subcontract-agreements" style="text-align:right">Prime or sub: how a subcontract shows up in the books →</a></div>
+</article>
+<aside class="side"><div class="box"><h4>Share this article</h4><button id="copyLink" type="button">Copy link</button></div>
+<div class="box cta"><h4>Need help with your books?</h4><p>Finviora helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
+<div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/resources#tools">Rental &amp; mortgage calculators</a><br><a href="/resources#excel">Excel templates</a><br><a href="/resources#guides">Accounting guides</a></p></div></aside></main>
+<section class="related"><h2>Keep reading</h2><div class="rel"><a href="/blog/ffp-software-revenue" style="border-top-color:#4f6bed"><small>Software consulting · Revenue recognition</small><strong>Fixed-price software project: when is the revenue earned?</strong></a><a href="/blog/subcontract-agreements" style="border-top-color:#4f6bed"><small>Software consulting · Subcontracts</small><strong>Prime or sub: how a subcontract shows up in the books</strong></a><a href="/blog/government-contractor-pl" style="border-top-color:#34506b"><small>Government contracts · Financial reporting</small><strong>How a government contractor’s P&L is laid out</strong></a></div><p style="margin-top:24px"><a href="/resources#blog">← All articles</a></p></section>
+<footer><p>© Finviora. <a href="/">Home</a><a href="/resources">Resources</a><a href="/resources#privacy">Privacy</a></p></footer>
+<script>document.getElementById('copyLink').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied ✓'}catch{e.target.textContent=location.href}}</script>
+</body></html>
