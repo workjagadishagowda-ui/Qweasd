@@ -1,0 +1,76 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why the AR aging doesn’t match the balance sheet | Finviora Consultants accounting blog</title>
+<meta name="description" content="Reconcile the accounts receivable aging report to the general ledger and clean up unapplied payments before month-end.">
+<link rel="canonical" href="https://finviora.pages.dev/blog/ar-reconciliation"><link rel="icon" href="/Finviora-Mark.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Why the AR aging doesn’t match the balance sheet"><meta property="og:description" content="Reconcile the accounts receivable aging report to the general ledger and clean up unapplied payments before month-end."><meta property="og:url" content="https://finviora.pages.dev/blog/ar-reconciliation">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why the AR aging doesn’t match the balance sheet", "description": "Reconcile the accounts receivable aging report to the general ledger and clean up unapplied payments before month-end.", "dateModified": "2026-12-22", "mainEntityOfPage": "https://finviora.pages.dev/blog/ar-reconciliation", "articleSection": "AR & AP", "publisher": {"@type": "Organization", "name": "Finviora Consultants", "logo": {"@type": "ImageObject", "url": "https://finviora.pages.dev/Finviora-Mark.png"}}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f8f7;color:#073446;font:17px/1.6 var(--sans)}header,section,footer,.wrap{padding-inline:max(5%,(100% - 1140px)/2)}header,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header{background:white;min-height:76px;padding-block:12px}a{color:#00665d;text-underline-offset:4px}.brand{display:flex;align-items:center;font:bold 29px var(--sans);letter-spacing:-1.6px;text-decoration:none;color:#072f3b}img{width:45px;margin-right:6px}nav{justify-content:flex-start}nav a{font-size:1rem;font-weight:bold;text-decoration:none}nav a:hover{text-decoration:underline}.hero,footer{background:linear-gradient(112deg,#052438,#07575a);color:white}.hero{padding-block:50px}.hero p{color:#ddf4ef;max-width:58ch}.hero nav a,footer a{color:#8cf6db}h1,h2,h3{font:normal clamp(2.6rem,6vw,5rem)/1.05 var(--serif);letter-spacing:-.045em;margin:12px 0 22px}i{color:#6af1cf}h2{font-size:clamp(2.1rem,4vw,3.4rem)}h3{font-size:1.8rem}small{font:bold .82rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#007261}.hero small{color:#ffce77}section,footer{padding-block:42px}.tools,.files,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article,.file,details{background:white;border:1px solid #d9e8e7;border-radius:18px;padding:clamp(18px,2.4vw,30px);min-width:0}article{border-top:5px solid #04ae93}article+article{border-color:#ffc054 #d9e8e7 #d9e8e7}.fields{gap:14px}label{display:block;font:bold .94rem/1.45 var(--sans)}input{display:block;width:100%;font:1rem var(--sans);color:#073646;background:#f6f9fb;padding:12px 8px;border:1px solid #9bb9bb;border-radius:8px;margin-top:4px}input:invalid{border-color:#bb462c}.result{background:#063949;color:white;border-radius:12px;padding:18px;margin:20px 0;font-variant-numeric:tabular-nums}.result strong{display:block;font-size:clamp(1.5rem,3.3vw,2.3rem);line-height:1.3;color:#80efd3;overflow-wrap:anywhere}.result div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:.94rem;margin-top:8px}.note,footer p{font-size:.94rem}button,.download{background:#076656;color:white;display:inline-block;font:bold 1rem var(--sans);padding:14px 18px;border:0;border-radius:10px;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}button:hover,.download:hover{background:#063949}.alt{background:#dcf6ed}.file p{max-width:46ch}.file a{margin-top:8px}details{margin:12px 0}summary{cursor:pointer;font:600 1.16rem/1.5 var(--sans)}summary::marker{color:#007461}details p,details li{max-width:75ch}li{margin:12px 0}h4{margin-bottom:8px}details p{margin-top:8px}.schedule{overflow:auto;max-height:340px}table{border-collapse:collapse;width:100%;text-align:right;font-size:.95rem}td,th{padding:9px;border-bottom:1px solid #c9dcda;white-space:nowrap}th{background:#e4f6f1;position:sticky;top:0}#scheduleBox{padding:14px}#scheduleBox summary{font-size:1rem}footer a{margin-right:16px}footer{font-size:1rem}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dd8b27;outline-offset:4px}@media(max-width:800px){.tools,.files{grid-template-columns:1fr}header nav{gap:12px}header nav a{font-size:.9rem}.hero{padding-block:36px}.fields label{display:flex;flex-direction:column;justify-content:space-between}section{padding-block:28px}.brand{font-size:24px}header{gap:8px}.hero nav{gap:12px}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.brand-text{display:flex;flex-direction:column;line-height:1}.brand-text span{font:bold .36em/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#00897a;margin-top:5px}
+.crumbs{font-size:.92rem;color:#bfe6de;margin-bottom:18px}.crumbs a{color:#8cf6db}
+.post-hero{padding-block:54px 46px}.post-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:20ch}
+.post-hero .deck{font-size:1.2rem;color:#ddf4ef;max-width:56ch;margin:0}
+.post-hero .tag{display:inline-block;font:bold .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;background:#ffce77;color:#3d2a00;padding:6px 12px;border-radius:999px}
+.post-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:.92rem;color:#bfe6de}
+.post-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;padding-block:44px;align-items:start}
+.post-body{background:white;border:1px solid #d9e8e7;border-radius:20px;padding:clamp(22px,4vw,48px);font-size:1.08rem;line-height:1.75}
+.post-body>p:first-child{font-size:1.2rem;color:#123934}
+.post-body h3{font:normal 1.7rem/1.2 var(--serif);letter-spacing:-.02em;margin:34px 0 12px}
+.post-body .case{background:#fff6dd;border-left:5px solid #ffc054;padding:18px 22px;border-radius:12px;margin:26px 0}
+.post-body .case b{font:bold .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7a4a00}
+.post-body .case p{margin:8px 0 0}
+.post-body ul{padding-left:0;list-style:none}.post-body li{position:relative;padding-left:34px;margin:14px 0}
+.post-body li:before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e4f6f1;color:#00665d;font:bold .8rem/22px var(--sans);text-align:center}
+.post-body>a{display:inline-block;margin-top:14px;font-weight:bold}
+.post-body .sources a{display:block;margin-top:10px;font-weight:bold}
+.post-body .money{overflow-x:auto;margin:24px 0;border:1px solid #d9e8e7;border-radius:12px}
+.post-body .money table{font-size:.98rem;font-variant-numeric:tabular-nums}
+.post-body .money th{position:static;text-align:right}
+.post-body .money td:first-child,.post-body .money th:first-child{text-align:left;white-space:normal}
+.post-body .money tr.total td{font-weight:bold;background:#f2f8f7;border-top:2px solid #073446}
+.post-body .money tr.sub td:first-child{padding-left:24px}
+.post-body .money td.lead{text-align:left;font:bold .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#007261;padding-top:16px}
+.disclaimer{font-size:.9rem;color:#4b6b69;border-top:1px solid #e6efee;margin-top:30px;padding-top:18px}
+.side{position:sticky;top:20px;display:grid;gap:18px}
+.side .box{background:white;border:1px solid #d9e8e7;border-radius:18px;padding:22px}
+.side h4{margin:0 0 10px;font:bold .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#007261}
+.side .cta{background:linear-gradient(120deg,#052438,#07575a);color:white;border:0}.side .cta p{color:#ddf4ef;font-size:.98rem}
+.side .cta h4{color:#ffce77}.side .cta a{color:white}
+#copyLink{width:100%;background:#e4f6f1;color:#073446}#copyLink:hover{background:#c9eee2}
+.related{padding-block:10px 50px}.related h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rel a{display:block;background:white;border:1px solid #d9e8e7;border-top:5px solid #04ae93;border-radius:16px;padding:20px;text-decoration:none;color:#073446;transition:transform .18s,box-shadow .18s}
+.rel a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(5,36,56,.1)}
+.rel small{font-size:.72rem}.rel strong{display:block;font:normal 1.3rem/1.25 var(--serif);margin-top:8px}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap}
+.prevnext a{font-weight:bold;max-width:48%}
+@media(max-width:900px){.post-wrap{grid-template-columns:1fr}.side{position:static}.rel{grid-template-columns:1fr}.prevnext a{max-width:100%}}
+</style><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script></head><body>
+<header class="sub"><a class="brand" href="/"><img src="/Finviora-Mark.png" alt=""><span class="brand-text">Finviora <span>Consultants</span></span></a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="sitenav">Menu</button><nav id="sitenav"><a href="/#services">Services</a><a href="/#industries">Industries</a><a href="/tools">Tools</a><a href="/resources">Resources</a><a href="/articles" aria-current="page">Articles</a><a href="/#about">About</a><a class="nav-cta" href="/#consultation">Get in touch</a></nav></header>
+<div class="hero wrap post-hero"><div class="crumbs"><a href="/">Home</a> / <a href="/articles">Articles</a> / AR & AP</div>
+<span class="tag">AR & AP · AR reconciliation</span><h1>Why the AR aging doesn’t match the balance sheet</h1><p class="deck">Reconcile the accounts receivable aging report to the general ledger and clean up unapplied payments before month-end.</p>
+<div class="post-meta"><span>By Finviora Consultants</span><span>Reviewed <time datetime="2026-12-22">December 22, 2026</time></span><span>2 min read</span></div></div>
+<main class="wrap post-wrap"><article class="post-body">
+<p>At month-end, the accounts receivable (AR) aging report totals $142,300, but the balance sheet shows $145,100 of accounts receivable. The aging is what the collections team works from. The balance sheet is what the owner, lender and tax preparer rely on. Until the $2,800 gap is explained, neither can be trusted.</p>
+<h3>Accounting guidance</h3><p>The AR account in the general ledger is a control account. Its balance should equal the total of open customer invoices less unapplied credits, as shown on the aging. In QuickBooks, the two usually disagree only when a journal entry posts straight to AR, when the reports are run for different dates or on different bases (cash or accrual), or when a transaction is entered after one report was exported.</p>
+<div class="money"><table><thead><tr><th>AR reconciliation at month-end</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Balance sheet: accounts receivable</td><td>$145,100</td></tr>
+<tr><td>AR aging report total</td><td>$142,300</td></tr>
+<tr class="total"><td>Difference to explain</td><td>$2,800</td></tr>
+<tr class="sub"><td>Year-end journal entry for unbilled work, posted to AR</td><td>$2,000</td></tr>
+<tr class="sub"><td>Invoice dated the 31st, entered after the aging was exported</td><td>$800</td></tr>
+<tr class="total"><td>Unexplained</td><td>$0</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · cleaning it up</b><p>Move the $2,000 of unbilled work to a separate “Unbilled receivables” account. It is real revenue, but no customer can be asked to pay it until it is invoiced. Re-run the aging and the balance sheet together on the accrual basis, as of the same date, and the $800 timing difference disappears. While reviewing the aging, the team also finds a $1,500 customer payment sitting as an unapplied credit next to the invoice it paid. The totals already agree, but the aging shows the invoice as overdue. Apply the payment, so nobody chases a customer who has already paid.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Run the AR aging and the balance sheet for the same date and the same accounting basis.</li><li>Don’t post journal entries to the AR control account. Use invoices and credit memos instead.</li><li>Apply every customer payment and credit memo to a specific invoice.</li><li>Keep a signed reconciliation each month, with every difference explained.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p538">IRS · Publication 538, Accounting Periods and Methods ↗</a></p>
+<p class="disclaimer">Examples are illustrative. Check current federal, state and local requirements with a qualified adviser before applying them to your business.</p>
+<div class="prevnext"><span></span><a href="/blog/ar-collections" style="text-align:right">A collections process that gets invoices paid →</a></div>
+</article>
+<aside class="side"><div class="box"><h4>Share this article</h4><button id="copyLink" type="button">Copy link</button></div>
+<div class="box cta"><h4>Need help with your books?</h4><p>Finviora Consultants helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
+<div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/tools">Rental &amp; mortgage calculators</a><br><a href="/tools#excel">Excel templates</a><br><a href="/resources">Accounting guides</a></p></div></aside></main>
+<section class="related"><h2>Keep reading</h2><div class="rel"><a href="/blog/ar-collections" style="border-top-color:#1f8a5b"><small>AR & AP · Collections</small><strong>A collections process that gets invoices paid</strong></a><a href="/blog/ap-reconciliation" style="border-top-color:#1f8a5b"><small>AR & AP · AP reconciliation</small><strong>AP reconciliation: matching your books to the vendor statement</strong></a><a href="/blog/payroll-employees-contractors" style="border-top-color:#c0577a"><small>Payroll · Employees & contractors</small><strong>Paying 90 employees and 45 contractors without mixing them up</strong></a></div><p style="margin-top:24px"><a href="/articles">← All articles</a></p></section>
+<footer><p>© Finviora Consultants. <a href="/">Home</a><a href="/tools">Tools</a><a href="/resources">Resources</a><a href="/articles">Articles</a><a href="/resources#privacy">Privacy</a></p></footer>
+<script>document.getElementById('copyLink').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied ✓'}catch{e.target.textContent=location.href}}</script>
+</body></html>

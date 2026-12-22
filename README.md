@@ -4,9 +4,11 @@ Static site served by Cloudflare Pages at https://finviora.pages.dev.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page |
-| `resources.html` | Calculators, Excel templates, guides and the accounting blog listing (`/resources#blog`) |
-| `blog/*.html` | One page per blog article, served at `/blog/<name>` |
+| `index.html` | Home page: services, industries (with the real estate example), about, contact |
+| `tools.html` | Calculators and Excel templates (`/tools`) |
+| `resources.html` | QuickBooks tutorials and guides (`/resources`); also redirects old `/resources#…` links |
+| `articles.html` | Article listing with search and filters (`/articles`, e.g. `/articles?industry=Payroll`) |
+| `blog/*.html` | One page per article, served at `/blog/<name>` |
 | `tools.js` | Rental and mortgage calculators used on the resources page |
 | `sitemap.xml` | Page list for search engines |
 | `ads.txt`, `*.xlsx`, `Finviora-Mark.png` | Ad verification, downloadable templates, logo |
@@ -16,8 +18,7 @@ There is no build step: Cloudflare Pages serves these files as they are.
 ## Adding a blog article
 
 1. Copy an existing file in `blog/`, rename it (e.g. `blog/new-topic.html`) and edit its title, description, canonical URL and article text.
-2. Add a matching card to the `.posts` list in `resources.html`. The card's `href`, `data-sector` and `data-search` attributes drive the search, filters and pagination.
-3. Add the new URL to `sitemap.xml`.
+2. Run `python3 blog-src/build.py` (see below) to rebuild the listing, article pages and sitemap.
 
 ## Rebuilding the blog
 
@@ -28,7 +29,7 @@ After editing them, run:
 python3 blog-src/build.py
 ```
 
-It rewrites the blog section of `resources.html` (between the `blog:start` and `blog:end` markers),
+It rewrites the article listing in `articles.html` (between the `blog:start` and `blog:end` markers),
 every page in `blog/`, and `sitemap.xml`. Commit and push the results.
 
 ## Design theme

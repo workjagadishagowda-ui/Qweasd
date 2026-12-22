@@ -4,6 +4,113 @@
 
 POSTS = [
 dict(
+slug="ar-reconciliation", sector="AR & AP", topic="AR reconciliation",
+title="Why the AR aging doesn’t match the balance sheet",
+deck="Reconcile the accounts receivable aging report to the general ledger and clean up unapplied payments before month-end.",
+body="""<p>At month-end, the accounts receivable (AR) aging report totals $142,300, but the balance sheet shows $145,100 of accounts receivable. The aging is what the collections team works from. The balance sheet is what the owner, lender and tax preparer rely on. Until the $2,800 gap is explained, neither can be trusted.</p>
+<h3>Accounting guidance</h3><p>The AR account in the general ledger is a control account. Its balance should equal the total of open customer invoices less unapplied credits, as shown on the aging. In QuickBooks, the two usually disagree only when a journal entry posts straight to AR, when the reports are run for different dates or on different bases (cash or accrual), or when a transaction is entered after one report was exported.</p>
+<div class="money"><table><thead><tr><th>AR reconciliation at month-end</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Balance sheet: accounts receivable</td><td>$145,100</td></tr>
+<tr><td>AR aging report total</td><td>$142,300</td></tr>
+<tr class="total"><td>Difference to explain</td><td>$2,800</td></tr>
+<tr class="sub"><td>Year-end journal entry for unbilled work, posted to AR</td><td>$2,000</td></tr>
+<tr class="sub"><td>Invoice dated the 31st, entered after the aging was exported</td><td>$800</td></tr>
+<tr class="total"><td>Unexplained</td><td>$0</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · cleaning it up</b><p>Move the $2,000 of unbilled work to a separate “Unbilled receivables” account. It is real revenue, but no customer can be asked to pay it until it is invoiced. Re-run the aging and the balance sheet together on the accrual basis, as of the same date, and the $800 timing difference disappears. While reviewing the aging, the team also finds a $1,500 customer payment sitting as an unapplied credit next to the invoice it paid. The totals already agree, but the aging shows the invoice as overdue. Apply the payment, so nobody chases a customer who has already paid.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Run the AR aging and the balance sheet for the same date and the same accounting basis.</li><li>Don’t post journal entries to the AR control account. Use invoices and credit memos instead.</li><li>Apply every customer payment and credit memo to a specific invoice.</li><li>Keep a signed reconciliation each month, with every difference explained.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p538">IRS · Publication 538, Accounting Periods and Methods ↗</a></p>"""),
+
+dict(
+slug="ar-collections", sector="AR & AP", topic="Collections",
+title="A collections process that gets invoices paid",
+deck="Use the AR aging to set a follow-up schedule, estimate bad debts and decide when to stop extending credit.",
+body="""<p>A services company has $142,300 of accounts receivable. Most of it is current, but $12,300 is more than 60 days past due. Collections work best as a routine that starts before an invoice is due, not as a scramble when cash runs short.</p>
+<h3>Accounting and tax guidance</h3><p>Under U.S. GAAP (ASC 326), businesses estimate expected credit losses on receivables and record an allowance for doubtful accounts. A common method applies loss rates to each aging bucket, based on past experience adjusted for current conditions. For federal income tax, most businesses deduct a bad debt only when a specific account becomes worthless and is written off, not when the allowance is recorded.</p>
+<div class="money"><table><thead><tr><th>Aging bucket</th><th>Balance</th><th>Loss rate</th><th>Allowance</th></tr></thead><tbody>
+<tr><td>Current</td><td>$80,000</td><td>1%</td><td>$800</td></tr>
+<tr><td>1–30 days past due</td><td>$35,000</td><td>3%</td><td>$1,050</td></tr>
+<tr><td>31–60 days</td><td>$15,000</td><td>10%</td><td>$1,500</td></tr>
+<tr><td>61–90 days</td><td>$8,000</td><td>25%</td><td>$2,000</td></tr>
+<tr><td>Over 90 days</td><td>$4,300</td><td>50%</td><td>$2,150</td></tr>
+<tr class="total"><td>Total</td><td>$142,300</td><td></td><td>$7,500</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · the follow-up schedule</b><p>Send a friendly reminder 3 days before the due date, a second notice at 7 days past due, and a phone call at 30 days. At 60 days, pause new work for that customer until a payment plan is agreed. At 90 days, send a final written notice before referring the account to an agency or attorney. With $390,000 of revenue in the quarter, days sales outstanding (DSO) is $142,300 ÷ $390,000 × 90 = about 33 days. Track it monthly: a rising DSO is an early warning that cash will tighten.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Review the aging weekly, and record every contact (date, person, promise to pay) in the customer’s notes.</li><li>Confirm the billing contact and the customer’s invoice approval process when you take on a new client.</li><li>Update the allowance each month, and get approval before writing off any account.</li><li>Keep evidence of collection efforts for every write-off, to support the tax deduction.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/taxtopics/tc453">IRS · Topic 453, Bad debt deduction ↗</a></p>"""),
+
+dict(
+slug="ap-reconciliation", sector="AR & AP", topic="AP reconciliation",
+title="AP reconciliation: matching your books to the vendor statement",
+deck="Explain the gap between a vendor’s statement and your payables, and use a three-way match before paying.",
+body="""<p>A key supplier’s month-end statement says you owe $24,600. Your accounts payable (AP) ledger shows $21,350 for that vendor. Before paying anything, find out which side is missing what. Paying the statement total could mean paying an invoice twice, and paying your ledger total could leave a real bill unpaid.</p>
+<h3>Accounting guidance</h3><p>Expenses belong in the period the goods or services were received, whether or not the invoice has arrived, so month-end needs accruals for received but unbilled items. Before payment, a three-way match compares the purchase order, the receiving record and the vendor invoice. That way you only pay for what was ordered, at the agreed price, and what actually arrived.</p>
+<div class="money"><table><thead><tr><th>Vendor statement reconciliation</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Balance per vendor statement</td><td>$24,600</td></tr>
+<tr class="sub"><td>Our payment sent on the 30th, not yet on their statement</td><td>($1,200)</td></tr>
+<tr class="total"><td>Adjusted vendor balance</td><td>$23,400</td></tr>
+<tr><td>Balance per our AP ledger</td><td>$21,350</td></tr>
+<tr class="sub"><td>Invoice #4471 for goods received on the 29th, not yet entered</td><td>$2,400</td></tr>
+<tr class="sub"><td>Vendor credit memo for a pricing error, not yet entered</td><td>($350)</td></tr>
+<tr class="total"><td>Adjusted AP balance</td><td>$23,400</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · the three-way match</b><p>Before entering invoice #4471, compare it with the purchase order and the receiving report. The invoice bills 100 units at $24, but the warehouse received only 96. Enter the bill for $2,304 (96 × $24) and ask the vendor for a $96 credit or the missing 4 units. Record the $350 credit memo against the vendor so it reduces the next payment. Your books will then show $96 less than the vendor’s statement. List that difference on the reconciliation until the vendor sends the credit or the missing units.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Reconcile statements from your main vendors every month, not just when they call about late payments.</li><li>Accrue goods and services received but not yet billed at each month-end.</li><li>Check for duplicate invoices (same vendor, amount and invoice number) before each payment run.</li><li>Make sure the AP aging total agrees with the AP balance on the balance sheet.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping">IRS · Recordkeeping for businesses ↗</a></p>"""),
+
+dict(
+slug="payroll-employees-contractors", sector="Payroll", topic="Employees & contractors",
+title="Paying 90 employees and 45 contractors without mixing them up",
+deck="Run W-2 payroll and contractor payments as two separate processes, and reconcile both every period.",
+body="""<p>A growing company pays 90 employees through payroll every two weeks and 45 independent contractors through accounts payable each month. The two groups are paid differently, taxed differently and reported on different forms. Most errors happen at the boundary: a contractor who should be an employee, a contractor paid through payroll, or a contractor with no tax ID on file.</p>
+<h3>Federal tax guidance</h3><p>Whether someone is an employee or an independent contractor depends on the working relationship, mainly how much the company controls the work, not on what the contract calls them. Employees are paid through payroll with income tax and FICA withheld and receive a Form W-2. Contractors give you a Form W-9 and are paid without withholding. If a contractor doesn’t provide a taxpayer identification number, you generally must withhold backup withholding at 24% and report it on Form 945. Payments of $2,000 or more in 2026 are reported on Form 1099-NEC (the threshold was $600 before 2026), so check the current instructions each year.</p>
+<div class="money"><table><thead><tr><th>Monthly control check</th><th>Employees (W-2)</th><th>Contractors (1099)</th></tr></thead><tbody>
+<tr><td>Active people on the master list</td><td>90</td><td>45</td></tr>
+<tr><td>Paid this month</td><td>90</td><td>45</td></tr>
+<tr><td>Required onboarding form on file</td><td>90 Forms W-4</td><td>43 Forms W-9</td></tr>
+<tr class="total"><td>Exceptions to resolve</td><td>0</td><td>2 missing W-9s</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · the missing W-9</b><p>One of the two contractors without a W-9 submits a $5,000 invoice. Ask again for the W-9 before paying. If it still hasn’t arrived, pay $3,800 and withhold $1,200 (24%) as backup withholding, deposit it with the IRS and report it on Form 945. Separately, the review finds a “contractor” who works set hours under a manager, using company equipment, much like an employee. Refer that case for a classification review rather than continuing to pay through AP.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Keep one master list for employees and one for contractors, and reconcile each to the people actually paid every period.</li><li>Don’t pay contractors through payroll or employees through AP.</li><li>Collect a W-9 before the first contractor payment, and track 1099 totals by contractor throughout the year.</li><li>Report new hires to your state, and check state rules for contractor reporting and classification.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee">IRS · Independent contractor or employee? ↗</a><a href="https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding">IRS · Backup withholding ↗</a></p>"""),
+
+dict(
+slug="event-company-accounting", sector="Event management", topic="Deposits & event P&L",
+title="Event company accounting: deposits, vendor costs and event profit",
+deck="Treat client deposits as deferred revenue, vendor deposits as prepaid costs, and track profit event by event.",
+body="""<p>An event management company signs a $60,000 contract for a corporate gala in June. The client pays a $30,000 deposit in March, with the balance due a week before the event. In March the company also pays $14,000 in deposits to the venue and caterer. If every deposit hits the P&amp;L when the cash moves, March looks like a $16,000 profit and June looks wildly profitable, while neither number reflects the event.</p>
+<h3>Accounting guidance</h3><p>Under ASC 606, revenue is recognized when the company delivers what it promised. If the promise is the event itself, that is generally when the event takes place. Separately priced planning services may be recognized as they are performed. Until then, client deposits are a liability (deferred revenue), and vendor deposits are an asset (prepaid expenses) until the event happens. For federal tax, an accrual-method business can generally defer advance payments only until the following tax year.</p>
+<div class="money"><table><thead><tr><th>June gala · event P&amp;L</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Event revenue</td><td>$60,000</td></tr>
+<tr class="sub"><td>Venue</td><td>($16,000)</td></tr>
+<tr class="sub"><td>Catering</td><td>($18,000)</td></tr>
+<tr class="sub"><td>Audio-visual</td><td>($4,500)</td></tr>
+<tr class="sub"><td>Event-day staff</td><td>($3,500)</td></tr>
+<tr class="total"><td>Event gross profit (30%)</td><td>$18,000</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · March and June entries</b><p>In March, debit cash $30,000 and credit deferred revenue $30,000. Debit prepaid event costs $14,000 and credit cash $14,000. The March P&amp;L shows nothing from this event, which is correct. In June, when the gala takes place, move the $60,000 into revenue and the $14,000 of prepaid deposits, plus the remaining $28,000 of vendor bills, into event costs. Tag every transaction with the event (a class or project in QuickBooks) so the event P&amp;L above comes straight from the books. If the client cancels and the deposit is non-refundable under the contract, recognize it as revenue once the company has no further obligation.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Set up deferred revenue and prepaid event cost accounts, and reconcile them to a schedule of upcoming events every month.</li><li>Create a class or project for each event, and code every deposit and vendor bill to it.</li><li>Compare each event’s actual costs with its budget within two weeks of the event.</li><li>Check state sales tax rules for event services, admission and food. They vary widely.</li></ul>
+<p class="sources"><a href="https://asc.fasb.org/">FASB Accounting Standards Codification · Topic 606 ↗</a><a href="https://www.irs.gov/publications/p538">IRS · Publication 538, Accounting Periods and Methods ↗</a></p>"""),
+
+dict(
+slug="product-company-accounting", sector="Product companies", topic="Inventory & COGS",
+title="Product company accounting: inventory, landed cost and gross margin",
+deck="Build inventory cost correctly, calculate cost of goods sold and reconcile the books to a physical count.",
+body="""<p>A company sells one main product for $45. It starts the quarter with 1,200 units in stock at $20 each and buys 3,000 more at $21, paying $3,000 of inbound freight. It sells 3,400 units. Gross margin depends on getting three things right: what each unit cost, which units were sold, and how many are really left on the shelf.</p>
+<h3>Accounting guidance</h3><p>Inventory cost includes the purchase price plus costs to bring the goods to their saleable location, such as inbound freight and duties. Shipping to customers is a selling expense, not inventory cost. Choose a cost-flow method, such as first-in, first-out (FIFO), and use it consistently. Write inventory down when it is damaged or obsolete, or when it can no longer be sold for more than its cost.</p>
+<div class="money"><table><thead><tr><th>Quarter results (FIFO)</th><th>Units</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Revenue (3,400 × $45)</td><td>3,400</td><td>$153,000</td></tr>
+<tr class="sub"><td>Cost of goods sold: opening stock (1,200 × $20)</td><td>1,200</td><td>($24,000)</td></tr>
+<tr class="sub"><td>Cost of goods sold: new stock (2,200 × $22 landed)</td><td>2,200</td><td>($48,400)</td></tr>
+<tr class="sub"><td>Shrinkage found at count (20 × $22)</td><td>20</td><td>($440)</td></tr>
+<tr class="total"><td>Gross profit (52.4%)</td><td></td><td>$80,160</td></tr>
+<tr><td>Ending inventory on the balance sheet (780 × $22)</td><td>780</td><td>$17,160</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · landed cost and the count</b><p>The new stock’s landed cost is ($63,000 + $3,000 freight) ÷ 3,000 units = $22 a unit, not the $21 on the supplier invoice. Under FIFO, the 1,200 older units are sold first at $20, then 2,200 new units at $22. The books expect 800 units left, but the physical count finds 780. Record the 20-unit shortfall ($440) as shrinkage and investigate it: receiving errors, damaged goods or theft. After the adjustment, the inventory account agrees with the count at $17,160.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Add freight-in, duties and similar costs to inventory, not to general expenses.</li><li>Count inventory at least once a year, and cycle-count fast-moving items monthly.</li><li>Reconcile the inventory valuation report to the balance sheet every month.</li><li>Review gross margin by product each month, and look into any big swings.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p538">IRS · Publication 538, Accounting Periods and Methods (inventories) ↗</a></p>"""),
+
+dict(
 slug="client-approved-timesheets", sector="Payroll", topic="Timesheet reconciliation",
 title="When the client approves fewer hours than the employee worked",
 deck="Reconcile paid hours, client-approved hours and billed hours before the payroll run, without short-paying anyone.",

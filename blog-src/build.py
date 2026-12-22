@@ -1,6 +1,6 @@
 """Build Finviora Consultants's blog.
 
-Run from the repository root:  python3 blog-src/build.py
+Run from the repository root:  python3 blog-src/build.py  (writes the listing into articles.html)
 
 Reads the articles in blog-src/posts_extra.py (newest, shown first) and blog-src/posts_original.py,
 then rewrites the blog section of resources.html (between the blog:start and blog:end markers),
@@ -15,7 +15,7 @@ from posts_extra import POSTS as EXTRA
 from posts_original import POSTS as ORIGINAL
 
 out_dir = root
-page = (root / "resources.html").read_text(encoding="utf-8")
+page = (root / "articles.html").read_text(encoding="utf-8")
 REVIEWED, REVIEWED_ISO = "December 22, 2026", "2026-12-22"
 SITE = "https://finviora.pages.dev"
 START, END = "<!-- blog:start -->", "<!-- blog:end -->"
@@ -94,6 +94,9 @@ ACCENTS = {  # sector -> (bar, tag ink, tag background)
     "Software consulting": ("#4f6bed", "#2b3f9e", "#e8ecfd"),
     "Government contracts": ("#34506b", "#1e3347", "#e6edf3"),
     "Payroll": ("#c0577a", "#7d2848", "#fbe8ef"),
+    "AR & AP": ("#1f8a5b", "#0f5c3b", "#e3f5ec"),
+    "Event management": ("#d9822b", "#7a4300", "#fdf0e1"),
+    "Product companies": ("#6a5acd", "#3f3290", "#eeebfb"),
 }
 style_vars = lambda s: "--accent:%s;--accent-ink:%s;--accent-bg:%s" % ACCENTS.get(s, ACCENTS["Real estate"])
 
@@ -141,6 +144,8 @@ if(scroll)box.scrollIntoView();
 chips.forEach(c=>c.onclick=()=>{sector=c.dataset.sector;page=1;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));render()});
 q.addEventListener('input',()=>{page=1;render()});
 box.querySelector('.blog-reset').onclick=()=>{q.value='';sector='';page=1;chips.forEach((x,i)=>x.setAttribute('aria-pressed',i===0));render();q.focus()};
+const want=new URLSearchParams(location.search).get('industry'),pre=want&&chips.find(c=>c.dataset.sector.toLowerCase()===want.toLowerCase());
+if(pre){sector=pre.dataset.sector;chips.forEach(x=>x.setAttribute('aria-pressed',x===pre))}
 render();
 })();
 </script>"""
@@ -148,9 +153,6 @@ render();
 listing = f"""{START}
 {LIST_CSS}
 <section id="blog">
-<small>Finviora Consultants journal · U.S. accounting</small>
-<h2>Accounting blog</h2>
-<p class="intro">Real bookkeeping decisions, explained by industry. Every article pairs a worked example with a checklist and links to the official guidance.</p>
 <div class="blog-tools">
 <label class="blog-search"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search articles</span>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -169,11 +171,11 @@ listing = f"""{START}
 {END}"""
 
 new_page = page[:blog_start] + listing + page[blog_end:]
-(out_dir / "resources.html").write_text(new_page, encoding="utf-8")
+(out_dir / "articles.html").write_text(new_page, encoding="utf-8")
 
 # ---------- article pages ----------
 base_css = re.search(r"<style>\s*(.*?)\s*</style>", page, re.S).group(1)  # the first style block only
-header = re.search(r"<header>.*?</header>", page, re.S).group(0)
+header = re.search(r"<header.*?</header>", page, re.S).group(0)
 
 POST_CSS = """
 .crumbs{font-size:.92rem;color:#bfe6de;margin-bottom:18px}.crumbs a{color:#8cf6db}
@@ -240,7 +242,7 @@ for i, p in enumerate(posts):
 <style>
 {base_css}{POST_CSS}</style><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script></head><body>
 {header}
-<div class="hero wrap post-hero"><div class="crumbs"><a href="/">Home</a> / <a href="/resources#blog">Accounting blog</a> / {p["sector"]}</div>
+<div class="hero wrap post-hero"><div class="crumbs"><a href="/">Home</a> / <a href="/articles">Articles</a> / {p["sector"]}</div>
 <span class="tag">{p["sector"]} · {p["topic"]}</span><h1>{p["title"]}</h1><p class="deck">{p["deck"]}</p>
 <div class="post-meta"><span>By Finviora Consultants</span><span>Reviewed <time datetime="{REVIEWED_ISO}">{REVIEWED}</time></span><span>{p["mins"]} min read</span></div></div>
 <main class="wrap post-wrap"><article class="post-body">
@@ -250,14 +252,14 @@ for i, p in enumerate(posts):
 </article>
 <aside class="side"><div class="box"><h4>Share this article</h4><button id="copyLink" type="button">Copy link</button></div>
 <div class="box cta"><h4>Need help with your books?</h4><p>Finviora Consultants helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
-<div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/resources#tools">Rental &amp; mortgage calculators</a><br><a href="/resources#excel">Excel templates</a><br><a href="/resources#guides">Accounting guides</a></p></div></aside></main>
-<section class="related"><h2>Keep reading</h2><div class="rel">{rel_html}</div><p style="margin-top:24px"><a href="/resources#blog">← All articles</a></p></section>
-<footer><p>© Finviora Consultants. <a href="/">Home</a><a href="/resources">Resources</a><a href="/resources#privacy">Privacy</a></p></footer>
+<div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/tools">Rental &amp; mortgage calculators</a><br><a href="/tools#excel">Excel templates</a><br><a href="/resources">Accounting guides</a></p></div></aside></main>
+<section class="related"><h2>Keep reading</h2><div class="rel">{rel_html}</div><p style="margin-top:24px"><a href="/articles">← All articles</a></p></section>
+<footer><p>© Finviora Consultants. <a href="/">Home</a><a href="/tools">Tools</a><a href="/resources">Resources</a><a href="/articles">Articles</a><a href="/resources#privacy">Privacy</a></p></footer>
 <script>document.getElementById('copyLink').onclick=async e=>{{try{{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied ✓'}}catch{{e.target.textContent=location.href}}}}</script>
 </body></html>"""
     (blog_dir / f"{p['slug']}.html").write_text(doc, encoding="utf-8")
 
-urls = ["", "resources"] + ["blog/" + p["slug"] for p in posts]
+urls = ["", "tools", "resources", "articles"] + ["blog/" + p["slug"] for p in posts]
 (out_dir / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{REVIEWED_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 print(len(posts), "articles:", ", ".join(slugs))

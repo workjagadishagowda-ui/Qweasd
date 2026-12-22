@@ -6,6 +6,14 @@
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+  // menu button on Tools, Resources, Articles and article pages
+  const btn = document.querySelector('header.sub .menu-btn'), nav = document.getElementById('sitenav');
+  if (btn && nav) {
+    const set = open => { nav.classList.toggle('visible', open); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; };
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!nav.classList.contains('visible')); });
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('visible')) { set(false); btn.focus(); } });
+  }
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const targets = document.querySelectorAll(
     'main section > *, main > section > div, .post-card, .rel a, .post-body, .side .box, footer > *'
