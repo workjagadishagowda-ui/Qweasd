@@ -236,7 +236,7 @@ for i, p in enumerate(posts):
     doc = f"""<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{plain(p["title"])} | Gowda &amp; Co. Accounting</title>
 <meta name="description" content="{attr(plain(p["deck"]))}">
-<link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="/gowda-mark.svg"><link rel="apple-touch-icon" href="/gowda-mark.png">
+<link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/gowda-mark.png">
 <meta property="og:type" content="article"><meta property="og:title" content="{attr(plain(p["title"]))}"><meta property="og:description" content="{attr(plain(p["deck"]))}"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
