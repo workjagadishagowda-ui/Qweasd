@@ -1,6 +1,6 @@
-# Finviora Consultants website
+# Gowda & Co. Accounting website
 
-Static site served by Cloudflare Pages at https://finviora.pages.dev.
+Static site served by Cloudflare Pages at https://gowda-co-accounting.pages.dev.
 
 | Path | What it is |
 | --- | --- |

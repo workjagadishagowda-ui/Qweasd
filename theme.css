@@ -1,4 +1,4 @@
-/* Finviora Consultants · modern premium theme.
+/* Gowda & Co. Accounting · modern premium theme.
    Loaded after each page's own styles on every page, so equal-specificity rules here win. */
 
 @font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -155,3 +155,5 @@ aside.stats b{display:block;font:500 clamp(1.7rem,3vw,2.4rem)/1.1 var(--serif);c
 @media(max-width:980px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ind-grid{grid-template-columns:1fr}}
 .page-end{padding-block:10px 50px}
+.brand-text{white-space:nowrap}
+@media(max-width:360px){header .brand,.brand{font-size:1.45rem!important}header .brand img{width:38px;height:38px}}

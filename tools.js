@@ -21,7 +21,7 @@ if(invalid){el('loan').textContent='Check the highlighted fields. Use a positive
 let {rows,interest,pmt}=amortize(...loans.map(x=>x.valueAsNumber));schedule=rows
 el('loan').innerHTML='First payment including extra<strong>'+usd(rows[0][1])+'</strong><div>Scheduled payment <b>'+usd(pmt)+'</b></div><div>Total interest <b>'+usd(interest)+'</b></div><div>Paid off in <b>'+rows.length+' months</b></div>'
 el('rows').innerHTML=rows.map(r=>'<tr>'+r.map((v,j)=>'<td>'+(j?usd(v):v)+'</td>').join('')+'</tr>').join('')}
-el('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Month,Payment,Principal,Interest,Balance\r\n'+schedule.map(r=>r.map((v,j)=>j?v.toFixed(2):v).join(',')).join('\r\n')],{type:'text/csv'}));a.download='Finviora-Amortization.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+el('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Month,Payment,Principal,Interest,Balance\r\n'+schedule.map(r=>r.map((v,j)=>j?v.toFixed(2):v).join(',')).join('\r\n')],{type:'text/csv'}));a.download='Gowda-Co-Amortization.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 el('apply').onclick=()=>{el('debt').value=schedule[0][1].toFixed(2);rental();el('feedback').textContent='First payment copied to monthly debt service. Reapply after changing the loan.';el('rental').scrollIntoView({block:'center'})}
 el('resetRent').onclick=()=>{rents.forEach(x=>x.value=x.defaultValue);el('feedback').textContent='';rental()}
 el('loanFields').oninput=calc;el('rentFields').oninput=rental;rental();calc()
