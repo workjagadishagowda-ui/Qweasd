@@ -50,7 +50,7 @@ LIST_CSS = """<style>
 .blog-search input:focus{outline:3px solid #9fe6d4;border-color:#00665d}
 .blog-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#5b7c7a;pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:white;color:#073446;border:1px solid #b9d3d0;border-radius:999px;padding:8px 14px;font:600 .9rem Arial}
+.chip{background:white;color:#073446;border:1px solid #b9d3d0;border-radius:999px;padding:8px 14px;font:600 .9rem var(--sans)}
 .chip span{color:#5b7c7a;font-weight:400;margin-left:4px}
 .chip:hover{background:#e4f6f1}
 .chip[aria-pressed=true]{background:#063949;border-color:#063949;color:white}
@@ -61,8 +61,8 @@ LIST_CSS = """<style>
 .post-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--accent,#04ae93)}
 .post-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(5,36,56,.12);border-color:#b9d3d0}
 .post-card[hidden]{display:none}
-.post-card .tag{align-self:flex-start;font:bold .74rem Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink,#00665d);background:var(--accent-bg,#e4f6f1);padding:5px 10px;border-radius:999px}
-.post-card h3{font:normal 1.5rem/1.2 Georgia;letter-spacing:-.02em;margin:16px 0 10px}
+.post-card .tag{align-self:flex-start;font:bold .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink,#00665d);background:var(--accent-bg,#e4f6f1);padding:5px 10px;border-radius:999px}
+.post-card h3{font:normal 1.5rem/1.2 var(--serif);letter-spacing:-.02em;margin:16px 0 10px}
 .post-card p{margin:0 0 18px;color:#365851;font-size:1rem}
 .post-card .meta{margin-top:auto;display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:#5b7c7a;border-top:1px solid #e6efee;padding-top:14px}
 .post-card .meta b{color:#00665d}
@@ -171,24 +171,24 @@ new_page = page[:blog_start] + listing + page[blog_end:]
 (out_dir / "resources.html").write_text(new_page, encoding="utf-8")
 
 # ---------- article pages ----------
-base_css = re.search(r"<style>\n(.*?)\n</style>", page, re.S).group(1)
+base_css = re.search(r"<style>\s*(.*?)\s*</style>", page, re.S).group(1)  # the first style block only
 header = re.search(r"<header>.*?</header>", page, re.S).group(0)
 
 POST_CSS = """
 .crumbs{font-size:.92rem;color:#bfe6de;margin-bottom:18px}.crumbs a{color:#8cf6db}
 .post-hero{padding-block:54px 46px}.post-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:20ch}
 .post-hero .deck{font-size:1.2rem;color:#ddf4ef;max-width:56ch;margin:0}
-.post-hero .tag{display:inline-block;font:bold .78rem Arial;letter-spacing:.1em;text-transform:uppercase;background:#ffce77;color:#3d2a00;padding:6px 12px;border-radius:999px}
+.post-hero .tag{display:inline-block;font:bold .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;background:#ffce77;color:#3d2a00;padding:6px 12px;border-radius:999px}
 .post-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:.92rem;color:#bfe6de}
 .post-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;padding-block:44px;align-items:start}
 .post-body{background:white;border:1px solid #d9e8e7;border-radius:20px;padding:clamp(22px,4vw,48px);font-size:1.08rem;line-height:1.75}
 .post-body>p:first-child{font-size:1.2rem;color:#123934}
-.post-body h3{font:normal 1.7rem/1.2 Georgia;letter-spacing:-.02em;margin:34px 0 12px}
+.post-body h3{font:normal 1.7rem/1.2 var(--serif);letter-spacing:-.02em;margin:34px 0 12px}
 .post-body .case{background:#fff6dd;border-left:5px solid #ffc054;padding:18px 22px;border-radius:12px;margin:26px 0}
-.post-body .case b{font:bold .8rem Arial;letter-spacing:.12em;text-transform:uppercase;color:#7a4a00}
+.post-body .case b{font:bold .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#7a4a00}
 .post-body .case p{margin:8px 0 0}
 .post-body ul{padding-left:0;list-style:none}.post-body li{position:relative;padding-left:34px;margin:14px 0}
-.post-body li:before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e4f6f1;color:#00665d;font:bold .8rem/22px Arial;text-align:center}
+.post-body li:before{content:"✓";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:#e4f6f1;color:#00665d;font:bold .8rem/22px var(--sans);text-align:center}
 .post-body>a{display:inline-block;margin-top:14px;font-weight:bold}
 .post-body .sources a{display:block;margin-top:10px;font-weight:bold}
 .post-body .money{overflow-x:auto;margin:24px 0;border:1px solid #d9e8e7;border-radius:12px}
@@ -197,11 +197,11 @@ POST_CSS = """
 .post-body .money td:first-child,.post-body .money th:first-child{text-align:left;white-space:normal}
 .post-body .money tr.total td{font-weight:bold;background:#f2f8f7;border-top:2px solid #073446}
 .post-body .money tr.sub td:first-child{padding-left:24px}
-.post-body .money td.lead{text-align:left;font:bold .78rem Arial;letter-spacing:.1em;text-transform:uppercase;color:#007261;padding-top:16px}
+.post-body .money td.lead{text-align:left;font:bold .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#007261;padding-top:16px}
 .disclaimer{font-size:.9rem;color:#4b6b69;border-top:1px solid #e6efee;margin-top:30px;padding-top:18px}
 .side{position:sticky;top:20px;display:grid;gap:18px}
 .side .box{background:white;border:1px solid #d9e8e7;border-radius:18px;padding:22px}
-.side h4{margin:0 0 10px;font:bold .8rem Arial;letter-spacing:.12em;text-transform:uppercase;color:#007261}
+.side h4{margin:0 0 10px;font:bold .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#007261}
 .side .cta{background:linear-gradient(120deg,#052438,#07575a);color:white;border:0}.side .cta p{color:#ddf4ef;font-size:.98rem}
 .side .cta h4{color:#ffce77}.side .cta a{color:white}
 #copyLink{width:100%;background:#e4f6f1;color:#073446}#copyLink:hover{background:#c9eee2}
@@ -209,7 +209,7 @@ POST_CSS = """
 .rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .rel a{display:block;background:white;border:1px solid #d9e8e7;border-top:5px solid #04ae93;border-radius:16px;padding:20px;text-decoration:none;color:#073446;transition:transform .18s,box-shadow .18s}
 .rel a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(5,36,56,.1)}
-.rel small{font-size:.72rem}.rel strong{display:block;font:normal 1.3rem/1.25 Georgia;margin-top:8px}
+.rel small{font-size:.72rem}.rel strong{display:block;font:normal 1.3rem/1.25 var(--serif);margin-top:8px}
 .prevnext{display:flex;justify-content:space-between;gap:16px;margin-top:26px;flex-wrap:wrap}
 .prevnext a{font-weight:bold;max-width:48%}
 @media(max-width:900px){.post-wrap{grid-template-columns:1fr}.side{position:static}.rel{grid-template-columns:1fr}.prevnext a{max-width:100%}}
@@ -237,7 +237,7 @@ for i, p in enumerate(posts):
 <meta property="og:type" content="article"><meta property="og:title" content="{attr(plain(p["title"]))}"><meta property="og:description" content="{attr(plain(p["deck"]))}"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
-{base_css}{POST_CSS}</style></head><body>
+{base_css}{POST_CSS}</style><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/theme.css"><script src="/theme.js" defer></script></head><body>
 {header}
 <div class="hero wrap post-hero"><div class="crumbs"><a href="/">Home</a> / <a href="/resources#blog">Accounting blog</a> / {p["sector"]}</div>
 <span class="tag">{p["sector"]} · {p["topic"]}</span><h1>{p["title"]}</h1><p class="deck">{p["deck"]}</p>

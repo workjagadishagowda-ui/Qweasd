@@ -30,3 +30,9 @@ python3 blog-src/build.py
 
 It rewrites the blog section of `resources.html` (between the `blog:start` and `blog:end` markers),
 every page in `blog/`, and `sitemap.xml`. Commit and push the results.
+
+## Design theme
+
+`theme.css` and `theme.js` hold the shared look (colours, fonts, header, buttons, cards, scroll animations)
+and are loaded by every page. Fonts in `fonts/` are Inter and Fraunces, both under the SIL Open Font License,
+hosted on the site so no visitor data goes to a font service.
