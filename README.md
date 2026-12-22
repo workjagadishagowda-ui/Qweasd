@@ -1,0 +1,20 @@
+# Finviora website
+
+Static site served by Cloudflare Pages at https://finviora.pages.dev.
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Home page |
+| `resources.html` | Calculators, Excel templates, guides and the accounting blog listing (`/resources#blog`) |
+| `blog/*.html` | One page per blog article, served at `/blog/<name>` |
+| `tools.js` | Rental and mortgage calculators used on the resources page |
+| `sitemap.xml` | Page list for search engines |
+| `ads.txt`, `*.xlsx`, `Finviora-Mark.png` | Ad verification, downloadable templates, logo |
+
+There is no build step: Cloudflare Pages serves these files as they are.
+
+## Adding a blog article
+
+1. Copy an existing file in `blog/`, rename it (e.g. `blog/new-topic.html`) and edit its title, description, canonical URL and article text.
+2. Add a matching card to the `.posts` list in `resources.html`. The card's `href`, `data-sector` and `data-search` attributes drive the search, filters and pagination.
+3. Add the new URL to `sitemap.xml`.
