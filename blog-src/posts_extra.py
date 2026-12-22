@@ -4,6 +4,69 @@
 
 POSTS = [
 dict(
+slug="client-approved-timesheets", sector="Payroll", topic="Timesheet reconciliation",
+title="When the client approves fewer hours than the employee worked",
+deck="Reconcile paid hours, client-approved hours and billed hours before the payroll run, without short-paying anyone.",
+body="""<p>A consulting firm places a non-exempt developer at a client site. The developer is paid $30 an hour and billed to the client at $55. For the two-week pay period, the firm’s own timesheet shows 84 hours: 44 in week one and 40 in week two. In the client’s portal, the client approved only 80 hours. Payroll, billing and the client now show three different numbers.</p>
+<h3>Federal payroll guidance</h3><p>Under the Fair Labor Standards Act, employers must pay non-exempt employees for all hours they suffer or permit them to work. A client’s approval decides what you can bill, not what you owe the employee. Overtime is calculated per workweek, not per pay period: hours over 40 in a workweek are paid at one and a half times the regular rate. State law can add stricter rules, such as daily overtime.</p>
+<div class="money"><table><thead><tr><th>Pay period reconciliation</th><th>Hours</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Employee timesheet: week 1</td><td>44</td><td></td></tr>
+<tr><td>Employee timesheet: week 2</td><td>40</td><td></td></tr>
+<tr><td>Client-approved hours</td><td>80</td><td></td></tr>
+<tr class="total"><td>Difference to investigate</td><td>4</td><td></td></tr>
+<tr><td colspan="3" class="lead">If the 4 hours were actually worked</td></tr>
+<tr class="sub"><td>Regular pay (80 × $30)</td><td>80</td><td>$2,400</td></tr>
+<tr class="sub"><td>Overtime pay, week 1 (4 × $45)</td><td>4</td><td>$180</td></tr>
+<tr class="total"><td>Gross pay</td><td>84</td><td>$2,580</td></tr>
+<tr><td>Billed to the client (80 × $55)</td><td>80</td><td>$4,400</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · resolving the gap</b><p>Ask the client why the 4 hours were rejected. If the employee worked them, for example finishing a deployment on Friday evening, pay the $180 of overtime in this payroll and ask the client to correct its approval so the firm can bill the extra 4 hours. If the client still won’t approve them, the firm absorbs the cost and records it as unbilled time on the project report. If the hours were entered by mistake, have the employee correct and re-sign the timesheet before payroll runs, and keep both versions.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Export client-approved hours before each payroll cut-off and compare them with internal timesheets by employee, by day and by workweek.</li><li>Investigate every difference before the pay run. Don’t simply pay the lower number.</li><li>Keep the original timesheet, the client approval and any correction with a note and the approver’s name.</li><li>Track unbilled hours by client and project so recurring approval problems are visible.</li></ul>
+<p class="sources"><a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked">U.S. Department of Labor · Hours worked under the FLSA ↗</a><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">U.S. Department of Labor · Overtime pay ↗</a></p>"""),
+
+dict(
+slug="payroll-reconciliation", sector="Payroll", topic="Payroll reconciliation",
+title="Payroll reconciliation: register, ledger, bank and Form 941",
+deck="Tie one month of payroll from the register to the general ledger, the bank account and the quarterly tax return.",
+body="""<p>A company runs payroll for its staff each month. The payroll provider’s register shows $50,000 of gross wages. Payroll touches several places at once: wage expense in the ledger, net pay and tax deposits leaving the bank, 401(k) money going to the plan provider and, each quarter, the Form 941 tax return. Reconciliation means proving those numbers agree.</p>
+<h3>Federal payroll guidance</h3><p>Employers withhold federal income tax plus the employee share of Social Security (6.2%, up to the annual wage base) and Medicare (1.45%). They pay a matching employer share, deposit the total on their IRS deposit schedule and report it each quarter on Form 941. Employee 401(k) deferrals must reach the plan as soon as they can reasonably be separated from company money. For plans with fewer than 100 participants, deposits within 7 business days are treated as timely.</p>
+<div class="money"><table><thead><tr><th>Monthly payroll register</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Gross wages</td><td>$50,000</td></tr>
+<tr class="sub"><td>Federal income tax withheld</td><td>($5,200)</td></tr>
+<tr class="sub"><td>Social Security withheld (6.2%)</td><td>($3,100)</td></tr>
+<tr class="sub"><td>Medicare withheld (1.45%)</td><td>($725)</td></tr>
+<tr class="sub"><td>401(k) deferrals</td><td>($2,500)</td></tr>
+<tr class="sub"><td>Health insurance, employee share</td><td>($1,200)</td></tr>
+<tr class="total"><td>Net pay</td><td>$37,275</td></tr>
+<tr><td colspan="2" class="lead">Cash that should leave the bank</td></tr>
+<tr class="sub"><td>Net pay to employees</td><td>$37,275</td></tr>
+<tr class="sub"><td>Federal tax deposit ($5,200 + $3,100 × 2 + $725 × 2)</td><td>$12,850</td></tr>
+<tr class="sub"><td>401(k) remittance to the plan</td><td>$2,500</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · finding a $300 difference</b><p>The bank shows $37,575 of net pay leaving the account, $300 more than the register. The cause is a manual check written to an employee for a missed shift that was never entered in the payroll system. Enter it in payroll as an off-cycle payment, so its taxes are withheld, deposited and reported on Form 941 and the W-2. Don’t just book it to wage expense in the ledger. At quarter end, the three monthly registers should add up to the wages and taxes on Form 941. At year end, the four quarters should match the W-2 and W-3 totals.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Match gross wages and employer taxes on the register to wage and payroll tax expense in the ledger every pay period.</li><li>Match net pay, tax deposits and benefit remittances to the bank statement by date and amount.</li><li>Check that payroll liability accounts (taxes, 401(k), benefits) return to zero after each payment.</li><li>Before filing Form 941 each quarter, reconcile it to the quarter’s registers and deposits. Also check state withholding and unemployment returns.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p15">IRS · Publication 15, Employer’s Tax Guide ↗</a><a href="https://www.irs.gov/forms-pubs/about-form-941">IRS · About Form 941 ↗</a></p>"""),
+
+dict(
+slug="benefits-reconciliation", sector="Payroll", topic="Benefits",
+title="Benefits reconciliation: deductions versus the carrier invoice",
+deck="Compare the health insurance bill with your enrollment list and payroll deductions before you pay it.",
+body="""<p>A company’s health insurance carrier bills $18,600 for March: 31 employees at $600 each. Employees pay 25% of the premium ($150 a month) through pre-tax payroll deductions. HR’s enrollment list shows 30 people covered, and payroll collected only $4,350 of employee contributions. Paying the invoice as billed would hide two separate errors.</p>
+<h3>Benefits guidance</h3><p>Employee premium contributions made under a cafeteria (Section 125) plan are generally deducted before income and payroll taxes. When an employee leaves, a group health plan subject to COBRA must offer continuation coverage, which the former employee usually pays for, at up to 102% of the premium. So don’t simply remove a departed employee from coverage. Confirm their termination date and COBRA election with the plan administrator first.</p>
+<div class="money"><table><thead><tr><th>March benefits reconciliation</th><th>People</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Carrier invoice</td><td>31</td><td>$18,600</td></tr>
+<tr class="sub"><td>Employee who left February 28, still billed</td><td>(1)</td><td>($600)</td></tr>
+<tr class="total"><td>Correct premium</td><td>30</td><td>$18,000</td></tr>
+<tr><td>Employee share due (30 × $150)</td><td>30</td><td>$4,500</td></tr>
+<tr><td>Employee share deducted in payroll</td><td>29</td><td>$4,350</td></tr>
+<tr class="total"><td>Missing deduction: new hire</td><td>1</td><td>$150</td></tr>
+<tr><td>Employer cost ($18,000 − $4,500)</td><td></td><td>$13,500</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · fixing both errors</b><p>Pay the carrier $18,000 and ask for a $600 retroactive credit for the employee who left. Confirm first that they didn’t elect COBRA, because if they did, the coverage continues and they pay for it. Then set up the missing $150 deduction for the new hire, who enrolled from March 1. Recover the missed amount only as state law and your plan documents allow, usually with the employee’s written agreement. Book the employer’s $13,500 to benefits expense and the $4,500 of employee contributions against the benefits payable account.</p></div>
+<h3>Bookkeeping checklist</h3><ul><li>Each month, compare the carrier’s list of covered people with HR’s enrollment list and the payroll deduction report, name by name.</li><li>Process hires, terminations and coverage changes in payroll in the same week HR approves them.</li><li>Check that the benefits payable account clears to zero after each premium payment.</li><li>Keep a log of credits requested from carriers until they appear on an invoice.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p15b">IRS · Publication 15-B, Employer’s Tax Guide to Fringe Benefits ↗</a><a href="https://www.dol.gov/general/topic/health-plans/cobra">U.S. Department of Labor · COBRA continuation coverage ↗</a></p>"""),
+
+dict(
 slug="ffp-software-revenue", sector="Software consulting", topic="Revenue recognition",
 title="Fixed-price software project: when is the revenue earned?",
 deck="Recognize a $600,000 firm-fixed-price build as the work progresses, not when each milestone invoice goes out.",
