@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>.g{stroke:#06303f}@media(prefers-color-scheme:dark){.g{stroke:#e8f4f2}}</style><g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path class="g" d="M76 28A34 34 0 1 0 84 54H54" stroke-width="13"/>
-<path d="M54 54H84L64 86" stroke="#00b496" stroke-width="13"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Gowda &amp; Co. Accounting">
+<path d="M50 4L90 18V50C90 74 72 90 50 96C28 90 10 74 10 50V18Z" fill="#06303f"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+<path d="M58 30A20 20 0 1 0 64 62V52H50" stroke="#fff"/>
+<path d="M50 30H76L60 72" stroke="#fbad42"/></g></svg>
