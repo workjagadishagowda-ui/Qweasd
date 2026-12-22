@@ -1,4 +1,4 @@
-"""Build Finviora's blog.
+"""Build Finviora Consultants's blog.
 
 Run from the repository root:  python3 blog-src/build.py
 
@@ -147,7 +147,7 @@ render();
 listing = f"""{START}
 {LIST_CSS}
 <section id="blog">
-<small>Finviora journal · U.S. accounting</small>
+<small>Finviora Consultants journal · U.S. accounting</small>
 <h2>Accounting blog</h2>
 <p class="intro">Real bookkeeping decisions, explained by industry. Every article pairs a worked example with a checklist and links to the official guidance.</p>
 <div class="blog-tools">
@@ -225,13 +225,13 @@ for i, p in enumerate(posts):
     url = f"{SITE}/blog/{p['slug']}"
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": plain(p["title"]),
           "description": plain(p["deck"]), "dateModified": REVIEWED_ISO, "mainEntityOfPage": url,
-          "articleSection": p["sector"], "publisher": {"@type": "Organization", "name": "Finviora",
+          "articleSection": p["sector"], "publisher": {"@type": "Organization", "name": "Finviora Consultants",
           "logo": {"@type": "ImageObject", "url": SITE + "/Finviora-Mark.png"}}}
     rel_html = "".join(f'<a href="/blog/{q["slug"]}" style="border-top-color:{ACCENTS[q["sector"]][0]}"><small>{q["sector"]} · {q["topic"]}</small><strong>{q["title"]}</strong></a>' for q in related)
     pn = (f'<a href="/blog/{prev_p["slug"]}">← {prev_p["title"]}</a>' if prev_p else "<span></span>") + \
          (f'<a href="/blog/{next_p["slug"]}" style="text-align:right">{next_p["title"]} →</a>' if next_p else "")
     doc = f"""<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{plain(p["title"])} | Finviora accounting blog</title>
+<title>{plain(p["title"])} | Finviora Consultants accounting blog</title>
 <meta name="description" content="{attr(plain(p["deck"]))}">
 <link rel="canonical" href="{url}"><link rel="icon" href="/Finviora-Mark.png">
 <meta property="og:type" content="article"><meta property="og:title" content="{attr(plain(p["title"]))}"><meta property="og:description" content="{attr(plain(p["deck"]))}"><meta property="og:url" content="{url}">
@@ -241,17 +241,17 @@ for i, p in enumerate(posts):
 {header}
 <div class="hero wrap post-hero"><div class="crumbs"><a href="/">Home</a> / <a href="/resources#blog">Accounting blog</a> / {p["sector"]}</div>
 <span class="tag">{p["sector"]} · {p["topic"]}</span><h1>{p["title"]}</h1><p class="deck">{p["deck"]}</p>
-<div class="post-meta"><span>By Finviora</span><span>Reviewed <time datetime="{REVIEWED_ISO}">{REVIEWED}</time></span><span>{p["mins"]} min read</span></div></div>
+<div class="post-meta"><span>By Finviora Consultants</span><span>Reviewed <time datetime="{REVIEWED_ISO}">{REVIEWED}</time></span><span>{p["mins"]} min read</span></div></div>
 <main class="wrap post-wrap"><article class="post-body">
 {p["body"]}
 <p class="disclaimer">Examples are illustrative. Check current federal, state and local requirements with a qualified adviser before applying them to your business.</p>
 <div class="prevnext">{pn}</div>
 </article>
 <aside class="side"><div class="box"><h4>Share this article</h4><button id="copyLink" type="button">Copy link</button></div>
-<div class="box cta"><h4>Need help with your books?</h4><p>Finviora helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
+<div class="box cta"><h4>Need help with your books?</h4><p>Finviora Consultants helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
 <div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/resources#tools">Rental &amp; mortgage calculators</a><br><a href="/resources#excel">Excel templates</a><br><a href="/resources#guides">Accounting guides</a></p></div></aside></main>
 <section class="related"><h2>Keep reading</h2><div class="rel">{rel_html}</div><p style="margin-top:24px"><a href="/resources#blog">← All articles</a></p></section>
-<footer><p>© Finviora. <a href="/">Home</a><a href="/resources">Resources</a><a href="/resources#privacy">Privacy</a></p></footer>
+<footer><p>© Finviora Consultants. <a href="/">Home</a><a href="/resources">Resources</a><a href="/resources#privacy">Privacy</a></p></footer>
 <script>document.getElementById('copyLink').onclick=async e=>{{try{{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied ✓'}}catch{{e.target.textContent=location.href}}}}</script>
 </body></html>"""
     (blog_dir / f"{p['slug']}.html").write_text(doc, encoding="utf-8")
