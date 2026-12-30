@@ -1,4 +1,4 @@
-// Gowda & Co. Accounting theme: header shadow on scroll, gentle reveal of sections as they scroll into view.
+// Finviora Accounting theme: header shadow on scroll, gentle reveal of sections as they scroll into view.
 (() => {
   const header = document.querySelector('header');
   if (header) {
