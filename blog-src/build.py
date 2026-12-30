@@ -233,7 +233,7 @@ for i, p in enumerate(posts):
     rel_html = "".join(f'<a href="/blog/{q["slug"]}" style="border-top-color:{ACCENTS[q["sector"]][0]}"><small>{q["sector"]} · {q["topic"]}</small><strong>{q["title"]}</strong></a>' for q in related)
     pn = (f'<a href="/blog/{prev_p["slug"]}">← {prev_p["title"]}</a>' if prev_p else "<span></span>") + \
          (f'<a href="/blog/{next_p["slug"]}" style="text-align:right">{next_p["title"]} →</a>' if next_p else "")
-    doc = f"""<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    doc = f"""<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="google-adsense-account" content="ca-pub-9417029205877374"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{plain(p["title"])} | Gowda &amp; Co. Accounting</title>
 <meta name="description" content="{attr(plain(p["deck"]))}">
 <link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/gowda-mark.png">
@@ -254,12 +254,12 @@ for i, p in enumerate(posts):
 <div class="box cta"><h4>Need help with your books?</h4><p>Gowda &amp; Co. Accounting helps U.S. businesses and property owners keep clean, reconciled records.</p><a class="download" href="/#consultation" style="background:#ffce77;color:#3d2a00">Send a message</a></div>
 <div class="box"><h4>Free tools</h4><p style="margin:0;font-size:.98rem"><a href="/tools">Rental &amp; mortgage calculators</a><br><a href="/tools#excel">Excel templates</a><br><a href="/resources">Accounting guides</a></p></div></aside></main>
 <section class="related"><h2>Keep reading</h2><div class="rel">{rel_html}</div><p style="margin-top:24px"><a href="/articles">← All articles</a></p></section>
-<footer><p>© Gowda &amp; Co. Accounting. <a href="/">Home</a><a href="/tools">Tools</a><a href="/resources">Resources</a><a href="/articles">Articles</a><a href="/resources#privacy">Privacy</a></p></footer>
+<footer><p>© Gowda &amp; Co. Accounting. <a href="/">Home</a><a href="/tools">Tools</a><a href="/resources">Resources</a><a href="/articles">Articles</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a></p></footer>
 <script>document.getElementById('copyLink').onclick=async e=>{{try{{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied ✓'}}catch{{e.target.textContent=location.href}}}}</script>
 </body></html>"""
     (blog_dir / f"{p['slug']}.html").write_text(doc, encoding="utf-8")
 
-urls = ["", "tools", "resources", "articles"] + ["blog/" + p["slug"] for p in posts]
+urls = ["", "tools", "resources", "articles", "about", "contact", "privacy", "terms"] + ["blog/" + p["slug"] for p in posts]
 (out_dir / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{REVIEWED_ISO}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
 print(len(posts), "articles:", ", ".join(slugs))

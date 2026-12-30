@@ -98,7 +98,7 @@ inquiry.reset();result.textContent='Thank you. Your message was submitted. I’l
 }catch{result.textContent='Submission could not be confirmed. Please try again or reach me on LinkedIn.'}
 finally{send.disabled=false;send.textContent='Send message'}
 }
-</script></main><footer id=contact><div><small>Gowda &amp; Co. Accounting</small><h2>Let’s talk about your books.</h2><a href="#home">Back to top</a> · <a href="/resources#privacy">Privacy</a></div><div style="display:grid;gap:18px;justify-items:start"><a href="#consultation">Send a secure message</a><a href="https://www.linkedin.com/in/jagadisha-siddappa-gowda-mba/" target="_blank" rel="noopener noreferrer" style="font:600 16px var(--sans);text-decoration:underline;text-underline-offset:4px;border:none">View my LinkedIn profile</a></div></footer>
+</script></main><footer id=contact><div><small>Gowda &amp; Co. Accounting</small><h2>Let’s talk about your books.</h2><a href="#home">Back to top</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms</a></div><div style="display:grid;gap:18px;justify-items:start"><a href="#consultation">Send a secure message</a><a href="https://www.linkedin.com/in/jagadisha-siddappa-gowda-mba/" target="_blank" rel="noopener noreferrer" style="font:600 16px var(--sans);text-decoration:underline;text-underline-offset:4px;border:none">View my LinkedIn profile</a></div></footer>
 <script>
 const ledger=document.querySelector('.ledger'),views=ledger.querySelectorAll('article'),buttons=ledger.querySelectorAll('button')
 function showBook(n){buttons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(n===i));views[i].hidden=n!==i})}
