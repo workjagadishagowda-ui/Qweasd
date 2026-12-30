@@ -4,6 +4,101 @@
 
 POSTS = [
 dict(
+slug="hud-1-settlement-statement", sector="Real estate", topic="HUD-1 closing",
+title="Reading a complex HUD-1: a fourplex sale with payoffs, prorations and tenant deposits",
+deck="Walk line by line through a HUD-1 for a rental building sale, prove the cash, and record the closing in both the buyer’s and the seller’s books.",
+body="""<p>An LLC buys a four-unit rental building for $640,000. Closing day is September 18, 2026. The seller has two loans to pay off, has already collected most of September’s rent, holds four tenants’ security deposits, owes this year’s property taxes, and agreed to a $5,000 roof credit. Every one of those items lands on the settlement statement, and every one needs a different journal entry. This walkthrough rebuilds the whole statement and then books it.</p>
+<p>The HUD-1 was replaced by the Closing Disclosure for most consumer home loans in October 2015. It is still used for reverse mortgages, and many settlement agents use the HUD-1 or an ALTA settlement statement, which follows the same buyer-and-seller layout, for business-purpose and cash closings like this one. You can rerun every number below with the <a href="/tools#hud">HUD-1 settlement calculator</a>.</p>
+<h3>How the HUD-1 is organized</h3><p>Page 1 has two columns. Section J, the borrower’s (buyer’s) transaction, adds up what the buyer owes (the 100 lines), subtracts what has been paid by or for the buyer (the 200 lines), and shows the cash the buyer brings on line 303. Section K, the seller’s transaction, adds up what the seller is owed (the 400 lines), subtracts what comes out of the seller’s proceeds (the 500 lines), and shows the seller’s cash on line 603. Page 2 itemizes the closing costs; its line 1400 totals feed line 103 for the buyer and line 502 for the seller.</p>
+<p>Two rules make the statement readable. A credit to one party is a charge to the other: a $5,000 seller credit appears on line 204 for the buyer and on line 506 for the seller. And items the seller paid in advance raise the price (lines 106 and 406), while items the seller owes but hasn’t paid reduce it (the 210s and 510s).</p>
+<h3>Step 1: the prorations</h3><p>This contract uses a 365-day year and gives the buyer the day of closing, so the seller owns September 1–17 (17 days) and the buyer owns September 18–30 (13 days). Local custom and the contract decide these conventions, so always check them.</p>
+<div class="money"><table><thead><tr><th>Proration</th><th>Calculation</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Property taxes, paid in arrears (seller owes)</td><td>$9,600 ÷ 365 × 260 days (Jan 1–Sep 17)</td><td>$6,838.36</td></tr>
+<tr><td>September rent already collected by seller</td><td>$5,400 × 13 ÷ 30 days</td><td>$2,340.00</td></tr>
+<tr><td>Water and sewer bill prepaid by seller for Jul 1–Sep 30</td><td>$720 × 13 ÷ 92 days</td><td>$101.74</td></tr>
+<tr><td>Buyer’s prepaid loan interest, Sep 18–30</td><td>$480,000 × 7% ÷ 365 × 13 days</td><td>$1,196.71</td></tr>
+</tbody></table></div>
+<p>Unit D’s $1,750 September rent hasn’t been paid, so it isn’t prorated. The buyer won’t credit the seller for rent nobody has collected; the contract should say who keeps it if the tenant pays later. The tenants’ security deposits aren’t a proration at all: they belong to the tenants, so the full $7,150 moves to the buyer, who now owes it back to them.</p>
+<h3>Step 2: closing costs (page 2)</h3>
+<div class="money"><table class="desc"><thead><tr><th>Line</th><th>Charge</th><th>Buyer</th><th>Seller</th></tr></thead><tbody>
+<tr><td>700</td><td>Broker commission, 5% of $640,000, split $16,000 / $16,000</td><td>—</td><td>$32,000.00</td></tr>
+<tr><td>801–804</td><td>Origination 1% $4,800, discount points 0.5% $2,400, appraisal $650, credit report $50</td><td>$7,900.00</td><td>—</td></tr>
+<tr><td>901, 903</td><td>Prepaid interest $1,196.71; first-year hazard insurance $3,600</td><td>$4,796.71</td><td>—</td></tr>
+<tr><td>1001, 1004</td><td>Escrow reserves: insurance 2 months $600, taxes 4 months $3,200</td><td>$3,800.00</td><td>—</td></tr>
+<tr><td>1100</td><td>Settlement fee (buyer $1,200, seller $600); lender’s title policy $1,100; owner’s title policy $2,400</td><td>$2,300.00</td><td>$3,000.00</td></tr>
+<tr><td>1200</td><td>Recording deed $150 and mortgage $200; transfer tax $1,280; recording releases $100</td><td>$350.00</td><td>$1,380.00</td></tr>
+<tr><td>1300</td><td>Survey $900; property inspection $750</td><td>$1,650.00</td><td>—</td></tr>
+<tr class="total"><td>1400</td><td>Total settlement charges</td><td>$20,796.71</td><td>$36,380.00</td></tr>
+</tbody></table></div>
+<h3>Step 3: page 1, both columns</h3>
+<div class="money"><table><thead><tr><th>J. Buyer</th><th>Amount</th></tr></thead><tbody>
+<tr><td>101 Contract sales price</td><td>$640,000.00</td></tr>
+<tr><td>103 Settlement charges to borrower (line 1400)</td><td>$20,796.71</td></tr>
+<tr><td>106 Water and sewer prepaid by seller, Sep 18–30</td><td>$101.74</td></tr>
+<tr class="total"><td>120 Gross amount due from borrower</td><td>$660,898.45</td></tr>
+<tr class="sub"><td>201 Earnest money</td><td>$20,000.00</td></tr>
+<tr class="sub"><td>202 Principal amount of new loan</td><td>$480,000.00</td></tr>
+<tr class="sub"><td>204 Seller credit for roof repairs</td><td>$5,000.00</td></tr>
+<tr class="sub"><td>205 Tenant security deposits</td><td>$7,150.00</td></tr>
+<tr class="sub"><td>206 September rent, Sep 18–30</td><td>$2,340.00</td></tr>
+<tr class="sub"><td>211 County taxes, Jan 1–Sep 17</td><td>$6,838.36</td></tr>
+<tr class="total"><td>220 Total paid by or for borrower</td><td>$521,328.36</td></tr>
+<tr class="total"><td>303 Cash from borrower</td><td>$139,570.09</td></tr>
+</tbody></table></div>
+<div class="money"><table><thead><tr><th>K. Seller</th><th>Amount</th></tr></thead><tbody>
+<tr><td>401 Contract sales price</td><td>$640,000.00</td></tr>
+<tr><td>406 Water and sewer prepaid by seller, Sep 18–30</td><td>$101.74</td></tr>
+<tr class="total"><td>420 Gross amount due to seller</td><td>$640,101.74</td></tr>
+<tr class="sub"><td>502 Settlement charges to seller (line 1400)</td><td>$36,380.00</td></tr>
+<tr class="sub"><td>504 Payoff of first mortgage, including $1,450.25 interest</td><td>$312,450.25</td></tr>
+<tr class="sub"><td>505 Payoff of home equity line</td><td>$41,800.00</td></tr>
+<tr class="sub"><td>506 Seller credit for roof repairs</td><td>$5,000.00</td></tr>
+<tr class="sub"><td>507 Tenant security deposits</td><td>$7,150.00</td></tr>
+<tr class="sub"><td>508 September rent, Sep 18–30</td><td>$2,340.00</td></tr>
+<tr class="sub"><td>511 County taxes, Jan 1–Sep 17</td><td>$6,838.36</td></tr>
+<tr class="total"><td>520 Total reduction in amount due seller</td><td>$411,958.61</td></tr>
+<tr class="total"><td>603 Cash to seller</td><td>$228,143.13</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · proving the statement</b><p>The settlement agent balances the escrow account before anyone signs. Money in: the buyer’s $139,570.09, the $20,000 earnest money and the lender’s $480,000, a total of $639,570.09. Money out: $228,143.13 to the seller, $354,250.25 to the two lenders being paid off, $20,796.71 of buyer charges and $36,380.00 of seller charges, also $639,570.09. The roof credit, deposits, rent, taxes and water bill don’t appear in the proof, because each is a charge to one party and an equal credit to the other.</p></div>
+<h3>Recording the purchase in the buyer’s books</h3><p>Start from the HUD-1, not the bank statement: the bank shows only the $139,570.09 wire, but the entry has to capture everything that changed hands. Under IRS Publication 551, the settlement fee, deed recording and survey are part of the property’s basis. The pre-purchase inspection is generally capitalized too, as a cost of acquiring the property. A repair credit given instead of a price cut reduces the basis. Costs of getting the loan (points, appraisal, credit report, lender’s title policy and recording the mortgage) are not part of the property’s basis. For a rental property they’re amortized over the life of the loan, and on GAAP financial statements they’re shown as a reduction of the loan balance. Land isn’t depreciable, so the cost is split using the assessor’s ratio, here 20% land.</p>
+<div class="money"><table><thead><tr><th>Buyer’s closing entry</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Land (20% of $638,000: $640,000 price + $3,000 capitalized costs − $5,000 credit)</td><td>$127,600.00</td><td></td></tr>
+<tr><td>Building (80% of $638,000)</td><td>$510,400.00</td><td></td></tr>
+<tr><td>Loan costs (points, appraisal, credit report, lender’s title, mortgage recording)</td><td>$9,200.00</td><td></td></tr>
+<tr><td>Interest expense, Sep 18–30</td><td>$1,196.71</td><td></td></tr>
+<tr><td>Prepaid insurance</td><td>$3,600.00</td><td></td></tr>
+<tr><td>Escrow held by lender</td><td>$3,800.00</td><td></td></tr>
+<tr><td>Utilities expense (water, Sep 18–30)</td><td>$101.74</td><td></td></tr>
+<tr><td>Mortgage payable</td><td></td><td>$480,000.00</td></tr>
+<tr><td>Earnest money deposit (paid at contract)</td><td></td><td>$20,000.00</td></tr>
+<tr><td>Tenant security deposits payable</td><td></td><td>$7,150.00</td></tr>
+<tr><td>Rental income, Sep 18–30</td><td></td><td>$2,340.00</td></tr>
+<tr><td>Accrued property taxes (seller’s share)</td><td></td><td>$6,838.36</td></tr>
+<tr><td>Cash</td><td></td><td>$139,570.09</td></tr>
+<tr class="total"><td>Totals</td><td>$655,898.45</td><td>$655,898.45</td></tr>
+</tbody></table></div>
+<p>When the $9,600 tax bill arrives, debit accrued property taxes $6,838.36 and property tax expense $2,761.64. Many states require the $7,150 of tenant deposits to sit in a separate account, so move that cash promptly.</p>
+<h3>Recording the sale in the seller’s books</h3><p>The seller’s adjusted basis is $500,000 of land and building ($90,000 land, $410,000 building) less $118,000 of accumulated depreciation, or $382,000. The amount realized is $640,000 less the $5,000 credit and $36,380 of selling costs, or $598,620, so the gain is $216,620. The payoff on line 504 includes $1,450.25 of interest, which is an expense, not a reduction of principal. Because the seller already recorded all of September’s rent as income, the $2,340 given to the buyer comes back out of rental income.</p>
+<div class="money"><table><thead><tr><th>Seller’s closing entry</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Cash (line 603)</td><td>$228,143.13</td><td></td></tr>
+<tr><td>Mortgage payable, principal</td><td>$311,000.00</td><td></td></tr>
+<tr><td>Interest expense in the payoff</td><td>$1,450.25</td><td></td></tr>
+<tr><td>Home equity line payable</td><td>$41,800.00</td><td></td></tr>
+<tr><td>Tenant security deposits payable</td><td>$7,150.00</td><td></td></tr>
+<tr><td>Rental income, buyer’s share of September</td><td>$2,340.00</td><td></td></tr>
+<tr><td>Property tax expense, Jan 1–Sep 17</td><td>$6,838.36</td><td></td></tr>
+<tr><td>Accumulated depreciation</td><td>$118,000.00</td><td></td></tr>
+<tr><td>Land</td><td></td><td>$90,000.00</td></tr>
+<tr><td>Building</td><td></td><td>$410,000.00</td></tr>
+<tr><td>Utilities expense, reimbursed by buyer</td><td></td><td>$101.74</td></tr>
+<tr><td>Gain on sale of property</td><td></td><td>$216,620.00</td></tr>
+<tr class="total"><td>Totals</td><td>$716,721.74</td><td>$716,721.74</td></tr>
+</tbody></table></div>
+<p>If the seller had been accruing property taxes monthly, debit the accrued tax liability instead of expense. On the tax return, the sale goes on Form 4797, and the part of the gain equal to the $118,000 of depreciation is generally unrecaptured section 1250 gain, taxed at up to 25%. The settlement agent reports the gross proceeds to the IRS on Form 1099-S.</p>
+<h3>HUD-1 review checklist</h3><ul><li>Confirm the proration conventions in the contract: 365 or 360-day year, and who owns the closing day.</li><li>Prorate only rent the seller actually collected, and transfer security deposits in full.</li><li>Check that payoff amounts match the lenders’ payoff letters for the closing date, and split principal from interest.</li><li>Tie each credit on the buyer side to the same amount on the seller side.</li><li>Run the cash proof: buyer’s cash, deposit and loan in must equal seller’s cash, payoffs and charges out.</li><li>Separate capitalized costs, loan costs and expenses before posting, and keep the signed HUD-1 with the property file.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p551">IRS · Publication 551, Basis of Assets ↗</a> <a href="https://www.irs.gov/publications/p527">IRS · Publication 527, Residential Rental Property ↗</a> <a href="https://www.irs.gov/forms-pubs/about-form-4797">IRS · About Form 4797 ↗</a> <a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/">CFPB · Regulation X (RESPA) ↗</a></p>"""),
+
+dict(
 slug="ar-reconciliation", sector="AR & AP", topic="AR reconciliation",
 title="Why the AR aging doesn’t match the balance sheet",
 deck="Reconcile the accounts receivable aging report to the general ledger and clean up unapplied payments before month-end.",

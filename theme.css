@@ -211,3 +211,4 @@ footer a{color:var(--sky)}
 ::selection{background:#cfe0ff;color:var(--navy)}
 @media(max-width:600px){.post-body table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
 footer>p:only-child{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}footer>p:only-child a{margin:0}.site-foot>p{justify-content:center}
+.post-body .money table.desc td:nth-child(2),.post-body .money table.desc th:nth-child(2){text-align:left;white-space:normal}.post-body .money table.desc td:first-child{white-space:nowrap;vertical-align:top}
