@@ -4,6 +4,145 @@
 
 POSTS = [
 dict(
+slug="portfolio-reconciliation", sector="Investment accounting", topic="Portfolio reconciliation",
+title="Reconciling the books to the brokerage statement: cost, market value and cash",
+deck="Match every position, its cost and its market value, plus the cash sweep, to the custodian’s month-end statement, and clear the four differences that usually cause a gap.",
+body="""<p>A company keeps $440,650 of investments and cash at a brokerage. The November 30, 2026 statement shows four positions and a cash sweep. The general ledger shows the same accounts but different numbers: $1,240 less cash, 200 fewer shares of the bond fund, the wrong share count for one stock, and market values that are a month old. Each of these has a different cause and a different fix.</p>
+<h3>What has to match</h3><p>A portfolio reconciliation checks three things for every position: the quantity (shares or face amount), the cost basis, and the market value. It then checks the cash. Quantities and cost should agree exactly. Market value in the books should agree once the month’s fair value adjustment is posted. If the totals agree but a position doesn’t, two errors are offsetting each other, so always reconcile position by position.</p>
+<div class="money"><table class="desc"><thead><tr><th>Statement, Nov 30, 2026</th><th>Quantity</th><th>Cost</th><th>Market value</th></tr></thead><tbody>
+<tr><td>S&amp;P 500 index ETF</td><td>400 sh</td><td>$180,000.00</td><td>$208,000.00</td></tr>
+<tr><td>Northwind Industries common</td><td>1,000 sh</td><td>$60,000.00</td><td>$70,000.00</td></tr>
+<tr><td>U.S. Treasury note</td><td>$100,000 face</td><td>$98,500.00</td><td>$99,250.00</td></tr>
+<tr><td>Short-term bond fund</td><td>2,000 sh</td><td>$40,000.00</td><td>$38,800.00</td></tr>
+<tr class="total"><td>Total securities</td><td></td><td>$378,500.00</td><td>$416,050.00</td></tr>
+<tr><td>Cash sweep</td><td></td><td></td><td>$24,600.00</td></tr>
+<tr class="total"><td>Total account value</td><td></td><td></td><td>$440,650.00</td></tr>
+</tbody></table></div>
+<h3>The four differences</h3>
+<div class="money"><table class="text"><thead><tr><th>Item</th><th>What happened</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Cash: books $23,360, statement $24,600</td><td>The ETF paid a $3.10 dividend on 400 shares, $1,240, on November 28. Nobody booked it.</td><td>Debit cash $1,240, credit dividend income $1,240.</td></tr>
+<tr><td>Bond fund: books 1,800 sh, statement 2,000 sh</td><td>200 shares were bought on November 30 for $3,880 and settle December 2. The statement shows trades on the trade date; the bookkeeper waited for the cash to leave.</td><td>Record on trade date: debit investments $3,880, credit due to broker $3,880. The cost becomes $36,120 + $3,880 = $40,000.</td></tr>
+<tr><td>Northwind: books 500 sh, statement 1,000 sh</td><td>A 2-for-1 stock split. The total cost doesn’t change.</td><td>No journal entry. Update the quantity to 1,000 and the cost per share from $120 to $60.</td></tr>
+<tr><td>Market value: books $409,700 once the purchase is booked, statement $416,050</td><td>The fair value adjustment was last posted for October 31.</td><td>Post November’s change of $6,350 (below).</td></tr>
+</tbody></table></div>
+<p>After the first two entries, cash is $23,360 + $1,240 = $24,600 and cost is $378,500, both matching. The books then carry investments at cost plus a separate fair value adjustment account. Its balance at October 31 was $31,200, and the total unrealized gain on the November statement is $416,050 − $378,500 = $37,550.</p>
+<div class="money"><table><thead><tr><th>Unrealized gain by position, Nov 30</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Index ETF: $208,000 − $180,000</td><td>$28,000.00</td></tr>
+<tr><td>Northwind: $70,000 − $60,000</td><td>$10,000.00</td></tr>
+<tr><td>Treasury note: $99,250 − $98,500</td><td>$750.00</td></tr>
+<tr><td>Bond fund: $38,800 − $40,000</td><td>−$1,200.00</td></tr>
+<tr class="total"><td>Total unrealized gain needed in the books</td><td>$37,550.00</td></tr>
+<tr class="sub"><td>Fair value adjustment already booked at Oct 31</td><td>$31,200.00</td></tr>
+<tr class="total"><td>November adjustment to post</td><td>$6,350.00</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · the November entries</b><p>Three entries clear the reconciliation: dividend income of $1,240, the trade-date purchase of $3,880, and a fair value adjustment of $6,350 (debit fair value adjustment, credit unrealized gain). The Northwind split needs only a quantity change in the investment subledger. Re-run the comparison and every position agrees on quantity, cost and market value, and cash agrees to the cent. The $3,880 due to broker clears on December 2, when the purchase settles.</p></div>
+<p>Where the unrealized gain goes depends on the security. For equity securities it goes through net income; for available-for-sale debt securities it goes to other comprehensive income. See <a href="/blog/unrealized-gains-mark-to-market">unrealized gains and mark-to-market entries</a>. Also note the Treasury’s $750 is measured against original cost; the books may show less once discount accretion is recorded.</p>
+<h3>Monthly reconciliation checklist</h3><ul><li>Reconcile quantity, cost and market value position by position, not just totals.</li><li>Use trade-date accounting, so the books match the statement at month-end.</li><li>Book dividends, interest and fees from the statement’s activity section before reconciling cash.</li><li>Check corporate actions (splits, mergers, spin-offs, name changes) every month.</li><li>Price securities at the same date and source as the statement.</li><li>Keep the signed reconciliation and the statement together.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p550">IRS · Publication 550, Investment Income and Expenses ↗</a> <a href="https://www.investor.gov/">SEC · Investor.gov ↗</a></p>"""),
+
+dict(
+slug="realized-gains-cost-basis", sector="Investment accounting", topic="Realized gain/loss",
+title="Realized gains: why FIFO and specific lots give different answers",
+deck="Sell 350 shares from three tax lots and see how FIFO and specific identification change the realized gain, the short- or long-term split and the basis left behind.",
+body="""<p>On October 20, 2026 an investor sells 350 shares of Company B at $65.00, for proceeds of $22,750 with no commission. The 600 shares were bought in three lots at three prices. Which shares were sold decides the realized gain, whether it’s short-term or long-term, and the cost of the shares still held.</p>
+<div class="money"><table class="desc"><thead><tr><th>Lot</th><th>Bought</th><th>Shares</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Lot 1</td><td>Jan 15, 2024 at $40.00</td><td>300</td><td>$12,000.00</td></tr>
+<tr><td>Lot 2</td><td>Jun 10, 2025 at $55.00</td><td>200</td><td>$11,000.00</td></tr>
+<tr><td>Lot 3</td><td>Mar 3, 2026 at $72.00</td><td>100</td><td>$7,200.00</td></tr>
+<tr class="total"><td>Total</td><td></td><td>600</td><td>$30,200.00</td></tr>
+</tbody></table></div>
+<h3>The rules</h3><p>Realized gain is proceeds minus the cost basis of the shares actually sold. A gain or loss is long-term if the shares were held more than one year. Unless you identify specific shares at the time of the sale, the IRS treats the oldest shares as sold first (first in, first out). Specific identification lets you choose the lots, but you must tell the broker which shares to sell when you place the order. Average cost is allowed only for mutual fund and similar shares. Your books should use the same method the broker uses, or every sale will create a difference to reconcile.</p>
+<div class="money"><table class="desc"><thead><tr><th>Method</th><th>Shares sold</th><th>Cost</th><th>Gain (loss)</th></tr></thead><tbody>
+<tr><td>FIFO</td><td>300 from Lot 1 (held 2+ years)</td><td>$12,000.00</td><td>$7,500.00 long-term</td></tr>
+<tr><td></td><td>50 from Lot 2 (held 16 months)</td><td>$2,750.00</td><td>$500.00 long-term</td></tr>
+<tr class="total"><td>FIFO total</td><td>350</td><td>$14,750.00</td><td>$8,000.00</td></tr>
+<tr><td>Specific ID</td><td>100 from Lot 3 (held 7 months)</td><td>$7,200.00</td><td>($700.00) short-term</td></tr>
+<tr><td></td><td>200 from Lot 2</td><td>$11,000.00</td><td>$2,000.00 long-term</td></tr>
+<tr><td></td><td>50 from Lot 1</td><td>$2,000.00</td><td>$1,250.00 long-term</td></tr>
+<tr class="total"><td>Specific ID total</td><td>350</td><td>$20,200.00</td><td>$2,550.00</td></tr>
+</tbody></table></div>
+<p>The same sale produces an $8,000 gain under FIFO and a $2,550 gain under specific identification. The difference doesn’t disappear: FIFO leaves $15,450 of basis in the 250 shares still held (150 of Lot 2 and all of Lot 3), while specific identification leaves only $10,000 (250 of Lot 1). The lower gain today means a larger gain later, unless the shares are held until death or donated.</p>
+<h3>Booking the sale</h3><p>The investor chose specific identification. In books that carry investments at cost plus a fair value adjustment, the sale needs two entries. First, debit cash $22,750, credit investments at cost $20,200, and credit realized gain $2,550. Second, reverse the unrealized gain already booked on those 350 shares. At the September 30 price of $63.00 they were carried at $22,050, which is $1,850 above their $20,200 cost. So debit unrealized gain $1,850 and credit the fair value adjustment $1,850.</p>
+<div class="case"><b>Worked example · why the P&amp;L moves only $700</b><p>October’s income statement shows a realized gain of $2,550 and a reversal of unrealized gain of $1,850, a net $700. That equals 350 shares × the $2.00 price change in October ($63 to $65). The other $1,850 was already reported as unrealized gain in earlier months. Reporting the full $2,550 as new income would count it twice.</p></div>
+<h3>Realized gain checklist</h3><ul><li>Keep a lot-level subledger: date, shares, cost per share and adjustments.</li><li>Match your cost method to the broker’s, and record the lot choice made at the time of sale.</li><li>Split each gain or loss into short-term and long-term by holding period.</li><li>Reverse previously booked unrealized gain or loss on the shares sold.</li><li>Tie the month’s realized gains to the statement’s realized gain/loss report.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p550">IRS · Publication 550, Investment Income and Expenses ↗</a> <a href="https://www.irs.gov/taxtopics/tc409">IRS · Topic 409, Capital gains and losses ↗</a></p>"""),
+
+dict(
+slug="unrealized-gains-mark-to-market", sector="Investment accounting", topic="Unrealized gain/loss",
+title="Unrealized gains and losses: mark-to-market entries for stocks and bonds",
+deck="Post the quarter’s fair value changes: equity securities through net income, available-for-sale bonds through other comprehensive income, and why the broker’s unrealized gain differs from the books.",
+body="""<p>At September 30, 2026 a company’s portfolio is worth more than it was at June 30, but not every holding went up, and not every change belongs on the income statement. U.S. GAAP sorts investments into buckets, and each bucket sends unrealized gains and losses to a different place.</p>
+<h3>Where unrealized gains go</h3><ul><li><b>Equity securities</b> with readily determinable fair values (stocks, ETFs, mutual funds) are measured at fair value, with changes in net income (ASC 321).</li><li><b>Available-for-sale debt securities</b> are measured at fair value, with changes in other comprehensive income (OCI) until sold (ASC 320).</li><li><b>Trading debt securities</b> are at fair value through net income; <b>held-to-maturity</b> debt is carried at amortized cost, with no fair value entry.</li></ul>
+<div class="money"><table><thead><tr><th>Quarter ended Sep 30, 2026</th><th>Jun 30</th><th>Sep 30</th><th>Change</th></tr></thead><tbody>
+<tr><td>Index ETF, 400 sh ($480 to $500)</td><td>$192,000.00</td><td>$200,000.00</td><td>$8,000.00</td></tr>
+<tr><td>Northwind, 500 sh before the split ($156 to $148)</td><td>$78,000.00</td><td>$74,000.00</td><td>($4,000.00)</td></tr>
+<tr class="total"><td>Equity securities: to net income</td><td></td><td></td><td>$4,000.00</td></tr>
+<tr><td>Treasury note, available for sale: fair value</td><td>$98,900.00</td><td>$99,250.00</td><td></td></tr>
+<tr><td>Treasury note: amortized cost</td><td>$98,600.00</td><td>$98,750.00</td><td></td></tr>
+<tr><td>Treasury note: unrealized gain</td><td>$300.00</td><td>$500.00</td><td>$200.00</td></tr>
+<tr class="total"><td>Debt securities: to OCI</td><td></td><td></td><td>$200.00</td></tr>
+</tbody></table></div>
+<h3>The entries</h3><p>For the equities, debit the fair value adjustment $8,000 for the ETF and credit it $4,000 for Northwind, with a net credit to unrealized gain in net income of $4,000. For the Treasury, debit the fair value adjustment $200 and credit unrealized gain in OCI $200. The Treasury’s amortized cost rose $150 during the quarter because the discount is accreted into interest income; that is recorded separately as debit investment $150, credit interest income $150, and it is why the unrealized gain moved only $200 although the price rose $350.</p>
+<div class="money"><table><thead><tr><th>Treasury note, Sep 30</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Fair value</td><td>$99,250.00</td></tr>
+<tr><td>Original cost on the broker’s statement</td><td>$98,500.00</td></tr>
+<tr class="total"><td>Unrealized gain on the statement</td><td>$750.00</td></tr>
+<tr class="sub"><td>Discount accreted into interest income to date</td><td>$250.00</td></tr>
+<tr class="total"><td>Unrealized gain in the books ($99,250 − $98,750)</td><td>$500.00</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · reconciling to the broker</b><p>The brokerage statement shows a total unrealized gain on these three positions of $20,000 + $14,000 + $750. The books agree on the stocks, but show $500 on the Treasury. The $250 difference isn’t an error: that part of the gain has already gone through interest income as discount accretion, so the books measure the gain from amortized cost, not original cost. Write the reason on the reconciliation, so the reviewer doesn’t chase it.</p></div>
+<p>If the company pays income tax, a deferred tax liability usually goes with these unrealized gains, because they aren’t taxed until the securities are sold: at a 21% rate, $840 on the $4,000 and $42 on the $200, the latter recorded in OCI. For tax purposes most businesses recognize only realized gains, unless a trader has made a mark-to-market election. Small businesses that keep tax-basis books often skip the fair value entry and disclose market value instead; decide the policy once and apply it every month.</p>
+<h3>Mark-to-market checklist</h3><ul><li>Classify each security: equity, available-for-sale, trading or held-to-maturity.</li><li>Price every position at the statement date from the same source as the custodian.</li><li>Record discount accretion and premium amortization before measuring unrealized gains on debt.</li><li>Post equity changes to net income and available-for-sale changes to OCI.</li><li>Record the deferred tax on the unrealized gains, if the entity pays income tax.</li><li>Explain any difference from the broker’s unrealized gain on the reconciliation.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p550">IRS · Publication 550, Investment Income and Expenses ↗</a> <a href="https://www.irs.gov/taxtopics/tc429">IRS · Topic 429, Traders in securities ↗</a></p>"""),
+
+dict(
+slug="investment-income-accruals", sector="Investment accounting", topic="Investment income",
+title="Dividends, bond interest and accrued interest bought: reconciling investment income",
+deck="Book a bond bought between coupon dates, amortize its premium, accrue dividends, and explain why the statement’s income doesn’t equal the income in your books.",
+body="""<p>A second client’s August 2026 brokerage statement shows $1,422 of income: a $1,250 bond coupon, $130 of bond fund dividends and $42 of sweep interest. The books show only $767 of investment income for the month. Nothing is missing. Most of the $655 difference is interest the company paid for when it bought the bond.</p>
+<h3>Buying a bond between coupon dates</h3><p>On May 15, 2026 the client bought a $50,000 corporate bond paying 5% interest semiannually on February 15 and August 15, maturing August 15, 2031. The price was 101.26, or $50,630. The seller had earned three months of interest since February 15, so the buyer also paid accrued interest. Corporate bonds use a 30/360 day count: 90 days × $50,000 × 5% ÷ 360 = $625.</p>
+<div class="money"><table><thead><tr><th>Purchase on May 15</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Investment in bonds (price 101.26)</td><td>$50,630.00</td><td></td></tr>
+<tr><td>Accrued interest receivable (bought from seller)</td><td>$625.00</td><td></td></tr>
+<tr><td>Cash</td><td></td><td>$51,255.00</td></tr>
+</tbody></table></div>
+<p>On August 15 the full six-month coupon of $1,250 arrives. Only the half earned since May 15 is income; the other $625 just repays the accrued interest bought. The $630 premium is spread over the 63 months to maturity, $10 a month, as a reduction of interest income. The straight-line amount is shown for simplicity: GAAP requires the effective interest method unless the difference isn’t material, and for tax purposes the premium on a taxable bond is amortized on a constant-yield basis if the holder elects to amortize it.</p>
+<div class="money"><table><thead><tr><th>Coupon on August 15</th><th>Debit</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Cash</td><td>$1,250.00</td><td></td></tr>
+<tr><td>Accrued interest receivable</td><td></td><td>$625.00</td></tr>
+<tr><td>Interest income ($625 earned − $30 premium for May 15–Aug 15)</td><td></td><td>$595.00</td></tr>
+<tr><td>Investment in bonds (premium amortization)</td><td></td><td>$30.00</td></tr>
+</tbody></table></div>
+<h3>Dividends: record on the ex-dividend date</h3><p>A shareholder on the ex-dividend date is entitled to the dividend, even though it’s paid later. Under accrual accounting, record a dividend receivable at the ex-date and clear it when cash arrives. The bond fund paid $0.065 a share on 2,000 shares, $130, with the ex-date and pay date both in August, so it is simply income for the month. In <a href="/blog/portfolio-reconciliation">the November reconciliation</a>, the ETF’s $1,240 dividend had an ex-date of November 24; if it had been paid in December, it would still have been November income.</p>
+<div class="money"><table><thead><tr><th>August income reconciliation</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Income on the brokerage statement</td><td>$1,422.00</td></tr>
+<tr class="sub"><td>Less accrued interest bought on May 15, repaid in the coupon</td><td>($625.00)</td></tr>
+<tr class="sub"><td>Less premium amortization, May 15–Aug 15</td><td>($30.00)</td></tr>
+<tr class="total"><td>Investment income in the books ($595 + $130 + $42)</td><td>$767.00</td></tr>
+</tbody></table></div>
+<div class="case"><b>Worked example · the Treasury discount</b><p>In the first portfolio, the Treasury note was bought below face value, so it works the other way: the $1,500 discount is accreted into interest income over the life of the note, $150 in the quarter ended September 30. That income never appears on the brokerage statement, because no cash was paid. It raises the note’s amortized cost, which is why the unrealized gain in <a href="/blog/unrealized-gains-mark-to-market">the mark-to-market example</a> is smaller in the books than on the statement.</p></div>
+<h3>Investment income checklist</h3><ul><li>Record accrued interest paid at purchase as a receivable, not as expense or as part of cost.</li><li>Amortize premiums and accrete discounts every month.</li><li>Accrue dividends on the ex-dividend date and interest between coupon dates at month-end.</li><li>Reconcile book income to the statement’s income section, line by line.</li><li>Keep foreign tax withheld on dividends separate; it may be creditable.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/publications/p550">IRS · Publication 550, Investment Income and Expenses ↗</a> <a href="https://www.irs.gov/taxtopics/tc404">IRS · Topic 404, Dividends ↗</a></p>"""),
+
+dict(
+slug="form-1099b-reconciliation", sector="Investment accounting", topic="1099-B reconciliation",
+title="Book gains vs. Form 1099-B: wash sales, return of capital and basis",
+deck="The books show a $14,600 realized gain for 2025; the broker’s Form 1099-B shows $15,820. Explain every dollar before the tax return is filed.",
+body="""<p>For 2025 an investment account’s books show a net realized gain of $14,600: a $16,200 long-term gain and a $1,600 short-term loss. The broker’s Form 1099-B shows $15,820: a $16,400 long-term gain and a $580 short-term loss. Both are right. They measure different things, and the tax return needs the broker’s number plus your own records for anything the broker doesn’t know.</p>
+<div class="money"><table><thead><tr><th>2025 realized gain</th><th>Short-term</th><th>Long-term</th><th>Total</th></tr></thead><tbody>
+<tr><td>Books</td><td>($1,600.00)</td><td>$16,200.00</td><td>$14,600.00</td></tr>
+<tr class="sub"><td>Wash sale loss disallowed (1099-B box 1g)</td><td>$1,020.00</td><td></td><td>$1,020.00</td></tr>
+<tr class="sub"><td>Return of capital that reduced basis</td><td></td><td>$200.00</td><td>$200.00</td></tr>
+<tr class="total"><td>Form 1099-B</td><td>($580.00)</td><td>$16,400.00</td><td>$15,820.00</td></tr>
+</tbody></table></div>
+<h3>Difference 1: a wash sale</h3><p>On December 10, 2025 the investor sold 100 shares of Company C for $4,380, a $1,020 loss on shares that cost $5,400. On December 20 they bought 100 shares back for $4,450. Because substantially identical shares were bought within 30 days before or after the sale, the loss is disallowed for tax. It isn’t lost: it is added to the basis of the new shares, which become $4,450 + $1,020 = $5,470, and their holding period includes the old shares’. The books recognize the $1,020 loss now; tax recognizes it when the new shares are sold. Track it as a book-tax difference until then.</p>
+<h3>Difference 2: return of capital</h3><p>In 2024 a fund paid a $200 distribution that its year-end tax statement classified as a nondividend distribution, a return of capital. The books recorded it as dividend income. For tax, a return of capital isn’t income; it reduces the shares’ basis. When the shares were sold in 2025, the broker’s basis was $200 lower than the books’, so the tax gain is $200 higher. Over the two years, book and tax income agree; they just fall in different years. Going forward, record nondividend distributions as a reduction of cost when the fund reports them.</p>
+<div class="case"><b>Worked example · noncovered shares</b><p>Brokers must report basis to the IRS only for covered securities: generally stock bought from 2011, mutual fund and ETF shares from 2012, and most bonds from 2014. The investor also sold 150 shares bought in 2009. The 1099-B shows the $9,000 proceeds but no basis, with the basis-not-reported box checked. The books show the $3,000 cost, so the $6,000 long-term gain (already included in both columns above) goes on Form 8949 using the investor’s own records. Without lot records, the gain would be overstated by the full $3,000 basis.</p></div>
+<h3>Reporting it</h3><p>Sales go on Form 8949, grouped by short-term or long-term and by whether basis was reported to the IRS, and the totals flow to Schedule D. Covered sales with no adjustments can sometimes be reported in summary. The wash sale goes on Form 8949 with code W and the disallowed $1,020 in the adjustment column.</p>
+<h3>Year-end 1099-B checklist</h3><ul><li>Reconcile book realized gains to the 1099-B, split into short-term and long-term.</li><li>List wash sales and carry the disallowed loss to the replacement shares’ basis.</li><li>Record return of capital as a basis reduction, using the fund’s year-end tax statement.</li><li>Supply basis for noncovered securities from your own lot records.</li><li>Wait for corrected 1099s before filing; brokers often reissue them in March.</li></ul>
+<p class="sources"><a href="https://www.irs.gov/forms-pubs/about-form-1099-b">IRS · About Form 1099-B ↗</a> <a href="https://www.irs.gov/instructions/i8949">IRS · Instructions for Form 8949 ↗</a> <a href="https://www.irs.gov/publications/p550">IRS · Publication 550 ↗</a></p>"""),
+
+dict(
 slug="hud-1-settlement-statement", sector="Real estate", topic="HUD-1 closing",
 title="Reading a complex HUD-1: a fourplex sale with payoffs, prorations and tenant deposits",
 deck="Walk line by line through a HUD-1 for a rental building sale, prove the cash, and record the closing in both the buyer’s and the seller’s books.",

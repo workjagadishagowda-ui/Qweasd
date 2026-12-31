@@ -97,6 +97,7 @@ ACCENTS = {  # sector -> (bar, tag ink, tag background)
     "AR & AP": ("#1f8a5b", "#0f5c3b", "#e3f5ec"),
     "Event management": ("#d9822b", "#7a4300", "#fdf0e1"),
     "Product companies": ("#6a5acd", "#3f3290", "#eeebfb"),
+    "Investment accounting": ("#a16207", "#713f12", "#fdf6e3"),
 }
 style_vars = lambda s: "--accent:%s;--accent-ink:%s;--accent-bg:%s" % ACCENTS.get(s, ACCENTS["Real estate"])
 

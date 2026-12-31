@@ -211,4 +211,10 @@ footer a{color:var(--sky)}
 ::selection{background:#cfe0ff;color:var(--navy)}
 @media(max-width:600px){.post-body table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}}
 footer>p:only-child{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}footer>p:only-child a{margin:0}.site-foot>p{justify-content:center}
-.post-body .money table.desc td:nth-child(2),.post-body .money table.desc th:nth-child(2){text-align:left;white-space:normal}.post-body .money table.desc td:first-child{white-space:nowrap;vertical-align:top}
+.post-body .money table.desc td:nth-child(2),.post-body .money table.desc th:nth-child(2){text-align:left;white-space:normal}.post-body .money table.desc td{vertical-align:top}.post-body .money table.text td,.post-body .money table.text th{text-align:left;white-space:normal;vertical-align:top}.post-body .money table.text td:first-child{font-weight:600;width:30%}
+/* wide industry card: investment accounting, with figures */
+.ind.wide{grid-column:1/-1;background:linear-gradient(135deg,#fff,#fdf8ec)}
+.ind .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 4px}
+.ind .nums span{display:block;font-size:.92rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px}
+.ind .nums i{display:block;font:800 1.55rem/1.15 var(--sans);font-style:normal;letter-spacing:-.03em;color:var(--navy);margin-bottom:2px}
+@media(max-width:760px){.ind .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
